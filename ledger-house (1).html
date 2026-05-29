@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ledger House — Accounting & Finance for Injection Molding</title>
+<script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleButton()"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec;
+  --bg-2:#ece6d8;
+  --ink:#1f2a24;
+  --ink-2:#3d4a43;
+  --muted:#6b7770;
+  --line:#d8d1c0;
+  --accent:#1f5d3a;
+  --accent-2:#2d7d4f;
+  --gold:#b8893a;
+  --danger:#a8351a;
+  --warn:#c47a17;
+  --ok:#1f5d3a;
+  --card:#fffdf7;
+  --shadow:0 1px 0 rgba(31,42,36,0.04), 0 8px 24px rgba(31,42,36,0.06);
+  --radius:14px;
+  --radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:14.5px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 10% 5%,rgba(31,93,58,0.04),transparent 40%),
+    radial-gradient(circle at 90% 95%,rgba(184,137,58,0.05),transparent 50%);
+  min-height:100vh;
+}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:14px}
+
+/* ============ LOGIN ============ */
+.auth-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.auth-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:44px 40px;
+  width:100%;max-width:420px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.auth-card::before{
+  content:"";position:absolute;top:-1px;left:24px;right:24px;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  border-radius:0 0 3px 3px;
+}
+.brand-mark{
+  display:flex;align-items:center;gap:10px;margin-bottom:32px;
+}
+.brand-logo{
+  width:38px;height:38px;
+  background:var(--accent);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--bg);font-family:'Fraunces',serif;font-size:20px;font-weight:600;
+  position:relative;
+}
+.brand-logo::after{
+  content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,0.25);border-radius:5px;
+}
+.brand-name{font-family:'Fraunces',serif;font-size:20px;font-weight:600}
+.brand-tag{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px}
+.auth-card h2{font-size:26px;margin-bottom:6px}
+.auth-card .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);
+  color:var(--ink);outline:none;transition:border-color 0.15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.btn{
+  padding:11px 18px;background:var(--accent);color:#fff;border-radius:var(--radius-sm);font-weight:600;font-size:13px;
+  letter-spacing:0.02em;transition:background 0.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{background:var(--accent-2)}
+.btn-block{width:100%;justify-content:center;padding:13px}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--bg-2)}
+.btn-danger{background:var(--danger)}
+.btn-danger:hover{background:#8a2914}
+.btn-sm{padding:7px 12px;font-size:12px}
+.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.auth-switch a{color:var(--accent);font-weight:600;text-decoration:none;cursor:pointer}
+.msg{padding:10px 12px;border-radius:var(--radius-sm);font-size:12.5px;margin-bottom:12px}
+.msg-err{background:#f9e8e3;color:#7a2511;border:1px solid #e8c6bb}
+.msg-ok{background:#e3f1e9;color:#13452a;border:1px solid #bcd9c7}
+
+/* ============ APP SHELL ============ */
+.app{display:none;min-height:100vh}
+.app.active{display:grid;grid-template-columns:240px 1fr}
+.sidebar{
+  background:var(--ink);
+  color:#d9d3c2;
+  padding:24px 16px;
+  border-right:1px solid var(--ink);
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.sidebar .brand-mark{margin-bottom:28px}
+.sidebar .brand-name{color:#f6f3ec}
+.sidebar .brand-tag{color:#9ba49d}
+.nav-section{margin-bottom:22px}
+.nav-title{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8a83;padding:0 10px;margin-bottom:6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;font-size:13px;
+  color:#c5bfae;cursor:pointer;transition:all 0.15s;margin-bottom:1px;
+}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#f6f3ec}
+.nav-item.active{background:var(--accent);color:#fff}
+.nav-icon{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.sidebar-footer{
+  margin-top:auto;
+  padding:14px 12px 4px;
+  border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9ba49d;
+}
+.sidebar-footer .who{color:#f6f3ec;font-weight:600;margin-bottom:6px}
+
+.main{padding:28px 36px;max-width:1200px;width:100%}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap;gap:14px}
+.page-head h1{font-size:28px}
+.page-head .crumb{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.card-head h3{font-size:18px}
+.card-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){
+  .app.active{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .main{padding:20px}
+}
+
+.stat{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent)}
+.stat.gold::before{background:var(--gold)}
+.stat.warn::before{background:var(--warn)}
+.stat.danger::before{background:var(--danger)}
+.stat-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.stat-value{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--ink)}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.stat-sub.up{color:var(--ok)}
+.stat-sub.down{color:var(--danger)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+table th{text-align:left;font-weight:600;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
+table td{padding:11px 8px;border-bottom:1px solid var(--line)}
+table tr:last-child td{border-bottom:none}
+table tr:hover td{background:var(--bg)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.section-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600;padding:14px 8px 8px;background:var(--bg-2);color:var(--ink)}
+.total-row td{font-weight:700;background:var(--bg-2);font-size:14px}
+.grand-total td{font-weight:700;background:var(--ink);color:#fff;font-size:14.5px}
+.grand-total td:first-child{border-top-left-radius:6px;border-bottom-left-radius:6px}
+.grand-total td:last-child{border-top-right-radius:6px;border-bottom-right-radius:6px}
+
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.04em}
+.tag-income{background:#e3f1e9;color:var(--ok)}
+.tag-expense{background:#f9e8e3;color:var(--danger)}
+.tag-pending{background:#fbf0d8;color:var(--warn)}
+.tag-paid{background:#e3f1e9;color:var(--ok)}
+.tag-overdue{background:#f9e8e3;color:var(--danger)}
+
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end}
+.form-row .field{margin-bottom:0}
+
+.modal-bg{position:fixed;inset:0;background:rgba(31,42,36,0.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.modal h3{margin-bottom:14px;font-size:20px}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+.divider{height:1px;background:var(--line);margin:18px 0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.right{text-align:right}
+.center{text-align:center}
+.pos{color:var(--ok);font-weight:600}
+.neg{color:var(--danger);font-weight:600}
+
+.icon-btn{padding:5px 8px;font-size:12px;color:var(--muted);background:transparent;border-radius:4px}
+.icon-btn:hover{background:var(--bg-2);color:var(--ink)}
+
+.assistant-chat{background:var(--bg);border-radius:var(--radius-sm);padding:14px;max-height:380px;overflow-y:auto;margin-bottom:12px;border:1px solid var(--line)}
+.chat-msg{margin-bottom:10px;padding:10px 13px;border-radius:10px;font-size:13.5px;line-height:1.55}
+.chat-user{background:var(--accent);color:#fff;margin-left:40px;text-align:right}
+.chat-bot{background:var(--card);border:1px solid var(--line);margin-right:40px}
+.chat-bot strong{color:var(--accent)}
+
+.tips-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tip{padding:16px;background:var(--bg);border-left:3px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px}
+.tip-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+
+.alert{padding:12px 14px;border-radius:var(--radius-sm);background:#fbf0d8;border-left:3px solid var(--warn);font-size:13px;margin-bottom:12px}
+.alert strong{color:var(--ink)}
+
+.page{display:none}
+.page.active{display:block}
+
+.help{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+@media print {
+  .sidebar,.sidebar-footer,.page-head .actions,.no-print{display:none !important}
+  .app.active{grid-template-columns:1fr}
+  .main{padding:20px;max-width:none}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  body{background:#fff}
+}
+
+/* Google login UI */
+.or-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px}
+.or-divider::before,.or-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.g-btn-wrap{display:flex;justify-content:center;min-height:44px;margin-bottom:4px}
+.g-setup-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.g-setup-hint a{color:var(--accent);cursor:pointer;font-weight:600;text-decoration:none}
+.g-setup-hint a:hover{text-decoration:underline}
+.setup-box{background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:14px;text-align:center;margin-bottom:4px}
+.setup-box .setup-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.setup-box p{font-size:12px;color:var(--muted);margin-bottom:10px}
+.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.2)}
+.avatar-placeholder{width:32px;height:32px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sidebar-user-info{flex:1;overflow:hidden}
+.sidebar-user-info .who{margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-user-info .email{font-size:11px;color:#7e8a83;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsetup-steps{background:var(--bg-2);border-radius:var(--radius-sm);padding:14px;margin-top:12px}
+.gsetup-steps ol{padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.gsetup-steps a{color:var(--accent);font-weight:600}
+.gsetup-steps code{background:var(--line);padding:1px 5px;border-radius:3px;font-size:11px}
+.g-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent);background:#e3f1e9;padding:3px 8px;border-radius:999px;margin-left:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div id="authPage" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">
+      <div class="brand-logo">L</div>
+      <div>
+        <div class="brand-name">Ledger House</div>
+        <div class="brand-tag">Accounting · Finance · Growth</div>
+      </div>
+    </div>
+
+    <div id="loginBox">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to manage your books and grow your business.</p>
+      <div id="loginMsg"></div>
+
+      <!-- Google Sign-In -->
+      <div id="gBtnSection">
+        <div class="g-btn-wrap" id="googleBtnContainer"></div>
+        <div class="g-setup-hint" id="gSetupHint" style="display:none">
+          Google login needs a Client ID.
+          <a onclick="showGSetup()">Set it up (1 min)</a>
+        </div>
+        <div id="gSetupBox" class="setup-box" style="display:none">
+          <div class="setup-title">Paste your Google Client ID</div>
+          <p>Get it free from <a href="https://console.cloud.google.com" target="_blank" style="color:var(--accent);font-weight:600">Google Cloud Console</a> → APIs → Credentials → OAuth 2.0</p>
+          <div style="display:flex;gap:8px">
+            <input id="gClientIdInput" type="text" placeholder="xxxx.apps.googleusercontent.com" style="flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:var(--card)">
+            <button class="btn btn-sm" onclick="saveGoogleClientId()">Save</button>
+          </div>
+          <div id="gClientSaved" class="msg msg-ok" style="display:none;margin-top:8px">Saved! Reload to activate Google login.</div>
+        </div>
+      </div>
+
+      <div class="or-divider"><span>or continue with username</span></div>
+      <div class="field"><label>Username</label><input id="loginUser" type="text" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+      <button class="btn btn-block" onclick="doLogin()">Sign in</button>
+      <div class="auth-switch">No account? <a onclick="showSignup()">Create one</a></div>
+    </div>
+
+    <div id="signupBox" style="display:none">
+      <h2>Create account</h2>
+      <p class="sub">Set up your books in under a minute.</p>
+      <div id="signupMsg"></div>
+      <div class="field"><label>Your name</label><input id="suName" type="text"></div>
+      <div class="field"><label>Business name</label><input id="suBiz" type="text" placeholder="e.g. ABC Polymers"></div>
+      <div class="field"><label>Username</label><input id="suUser" type="text"></div>
+      <div class="field"><label>Password</label><input id="suPass" type="password"></div>
+      <div class="field"><label>Currency</label>
+        <select id="suCurrency">
+          <option value="₹">Indian Rupee (₹)</option>
+          <option value="$">US Dollar ($)</option>
+          <option value="€">Euro (€)</option>
+          <option value="£">British Pound (£)</option>
+          <option value="¥">Japanese Yen (¥)</option>
+        </select>
+      </div>
+      <button class="btn btn-block" onclick="doSignup()">Create account</button>
+      <div class="auth-switch">Already have one? <a onclick="showLogin()">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appPage" class="app">
+  <aside class="sidebar">
+    <div class="brand-mark">
+      <div class="brand-logo">L</div>
+      <div>
+        <div class="brand-name">Ledger House</div>
+        <div class="brand-tag" id="sideBiz">—</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Overview</div>
+      <div class="nav-item active" data-page="dashboard" onclick="goto('dashboard')"><span class="nav-icon">◆</span>Dashboard</div>
+      <div class="nav-item" data-page="assistant" onclick="goto('assistant')"><span class="nav-icon">✦</span>Finance Assistant</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Books</div>
+      <div class="nav-item" data-page="transactions" onclick="goto('transactions')"><span class="nav-icon">≡</span>Income & Expenses</div>
+      <div class="nav-item" data-page="salaries" onclick="goto('salaries')"><span class="nav-icon">⚇</span>Salaries</div>
+      <div class="nav-item" data-page="loans" onclick="goto('loans')"><span class="nav-icon">⬢</span>Loans & EMI</div>
+      <div class="nav-item" data-page="payments" onclick="goto('payments')"><span class="nav-icon">⏱</span>Expected Payments</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Statements</div>
+      <div class="nav-item" data-page="balance" onclick="goto('balance')"><span class="nav-icon">⚖</span>Balance Sheet</div>
+      <div class="nav-item" data-page="pnl" onclick="goto('pnl')"><span class="nav-icon">↕</span>Profit & Loss</div>
+      <div class="nav-item" data-page="working" onclick="goto('working')"><span class="nav-icon">○</span>Working Capital</div>
+      <div class="nav-item" data-page="ratios" onclick="goto('ratios')"><span class="nav-icon">%</span>Financial Ratios</div>
+      <div class="nav-item" data-page="commonsize" onclick="goto('commonsize')"><span class="nav-icon">▤</span>Common Size</div>
+      <div class="nav-item" data-page="comparative" onclick="goto('comparative')"><span class="nav-icon">⇔</span>Comparative</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">Business</div>
+      <div class="nav-item" data-page="production" onclick="goto('production')"><span class="nav-icon">⚙</span>Production (Molding)</div>
+      <div class="nav-item" data-page="growth" onclick="goto('growth')"><span class="nav-icon">↗</span>Growth Playbook</div>
+      <div class="nav-item" data-page="settings" onclick="goto('settings')"><span class="nav-icon">⚙</span>Settings</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div id="sideAvatar"></div>
+        <div class="sidebar-user-info">
+          <div class="who" id="sideName">—</div>
+          <div class="email" id="sideEmail"></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()" style="color:#d9d3c2;border-color:rgba(255,255,255,0.15);width:100%;justify-content:center">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-head">
+        <div>
+          <div class="crumb">Overview</div>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="goto('transactions');setTimeout(()=>openTxModal(),50)">+ Quick entry</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Cash in Hand</div><div class="stat-value" id="dashCash">—</div><div class="stat-sub">All-time net cash</div></div>
+        <div class="stat gold"><div class="stat-label">Receivables</div><div class="stat-value" id="dashRecv">—</div><div class="stat-sub">Pending incoming</div></div>
+        <div class="stat warn"><div class="stat-label">This Month Due</div><div class="stat-value" id="dashDue">—</div><div class="stat-sub">EMIs + Bills</div></div>
+        <div class="stat"><div class="stat-label">Net P&L (MTD)</div><div class="stat-value" id="dashPnl">—</div><div class="stat-sub" id="dashPnlSub">Month to date</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h3>This Month at a Glance</h3></div>
+          <table>
+            <tr><td>Total Income</td><td class="num pos" id="mtdIncome">—</td></tr>
+            <tr><td>Total Expenses</td><td class="num neg" id="mtdExpense">—</td></tr>
+            <tr><td>Salaries Paid</td><td class="num neg" id="mtdSalary">—</td></tr>
+            <tr><td>EMI Outflow</td><td class="num neg" id="mtdEmi">—</td></tr>
+            <tr class="total-row"><td>Net Position</td><td class="num" id="mtdNet">—</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Upcoming Payments (Next 30 Days)</h3></div>
+          <div id="upcomingList"><p class="muted small">No upcoming payments. Add some from Expected Payments.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent Transactions</h3><button class="btn btn-ghost btn-sm" onclick="goto('transactions')">View all</button></div>
+        <div id="recentTx"></div>
+      </div>
+
+      <div class="alert" id="dashAlerts" style="display:none"></div>
+    </div>
+
+    <!-- ASSISTANT -->
+    <div id="page-assistant" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Personal</div><h1>Finance Assistant</h1></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Ask anything about your books or business</h3></div>
+        <div class="assistant-chat" id="chatBox">
+          <div class="chat-msg chat-bot"><strong>Ledger:</strong> Hello! I'm your finance assistant. I have access to your books and can answer questions like:
+            <br>• "How much cash do I have?"
+            <br>• "What did I spend on raw materials this month?"
+            <br>• "Can I afford a new ₹5 lakh machine?"
+            <br>• "What's my biggest expense category?"
+            <br>• "How do I price my products?"
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="chatInput" placeholder="Ask a question..." style="flex:1;padding:11px 13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;outline:none" onkeydown="if(event.key==='Enter')askAssistant()">
+          <button class="btn" onclick="askAssistant()">Send</button>
+        </div>
+        <div class="help">Tip: try "summary", "cashflow", "biggest expense", "can I afford X", "pricing", "EMI status".</div>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div id="page-transactions" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Books</div><h1>Income & Expenses</h1></div>
+        <div class="actions"><button class="btn" onclick="openTxModal()">+ Add Transaction</button></div>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Total Income</div><div class="stat-value" id="txTotalIn">—</div></div>
+        <div class="stat danger"><div class="stat-label">Total Expenses</div><div class="stat-value" id="txTotalEx">—</div></div>
+        <div class="stat gold"><div class="stat-label">Net</div><div class="stat-value" id="txTotalNet">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>All Transactions</h3>
+          <div class="actions">
+            <select id="txFilter" onchange="renderTransactions()" style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)">
+              <option value="all">All</option><option value="income">Income only</option><option value="expense">Expenses only</option>
+            </select>
+            <select id="txCatFilter" onchange="renderTransactions()" style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)"><option value="all">All categories</option></select>
+          </div>
+        </div>
+        <div id="txTable"></div>
+      </div>
+    </div>
+
+    <!-- SALARIES -->
+    <div id="page-salaries" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Books</div><h1>Salaries</h1></div>
+        <div class="actions"><button class="btn" onclick="openEmpModal()">+ Add Employee</button></div>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Total Employees</div><div class="stat-value" id="empCount">—</div></div>
+        <div class="stat gold"><div class="stat-label">Monthly Wage Bill</div><div class="stat-value" id="empMonthly">—</div></div>
+        <div class="stat warn"><div class="stat-label">Paid This Month</div><div class="stat-value" id="empPaid">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Employee Roster</h3></div>
+        <div id="empTable"></div>
+      </div>
+    </div>
+
+    <!-- LOANS -->
+    <div id="page-loans" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Books</div><h1>Loans & EMI</h1></div>
+        <div class="actions"><button class="btn" onclick="openLoanModal()">+ Add Loan</button></div>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:18px">
+        <div class="stat"><div class="stat-label">Total Outstanding</div><div class="stat-value" id="loanOut">—</div></div>
+        <div class="stat warn"><div class="stat-label">Monthly EMI</div><div class="stat-value" id="loanEmi">—</div></div>
+        <div class="stat danger"><div class="stat-label">Interest This Month</div><div class="stat-value" id="loanInt">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Payment Calculator</h3></div>
+        <div class="form-row">
+          <div class="field"><label>Principal</label><input id="emiP" type="number" placeholder="100000"></div>
+          <div class="field"><label>Annual Rate %</label><input id="emiR" type="number" step="0.01" placeholder="10"></div>
+          <div class="field"><label>Tenure (months)</label><input id="emiN" type="number" placeholder="60"></div>
+          <div class="field"><label>Frequency</label>
+            <select id="emiF">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="half-yearly">Half-Yearly</option>
+              <option value="yearly">Yearly</option>
+              <option value="bullet">Bullet (one payment)</option>
+            </select>
+          </div>
+          <button class="btn" onclick="calcEMI()">Calculate</button>
+        </div>
+        <div id="emiResult" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Active Loans</h3></div>
+        <div id="loanTable"></div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div id="page-payments" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Books</div><h1>Expected Payments</h1></div>
+        <div class="actions"><button class="btn" onclick="openPayModal()">+ Schedule Payment</button></div>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:18px">
+        <div class="stat gold"><div class="stat-label">Receivable</div><div class="stat-value" id="payIn">—</div></div>
+        <div class="stat danger"><div class="stat-label">Payable</div><div class="stat-value" id="payOut">—</div></div>
+        <div class="stat"><div class="stat-label">Net</div><div class="stat-value" id="payNet">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Scheduled Payments</h3></div>
+        <div id="payTable"></div>
+      </div>
+    </div>
+
+    <!-- BALANCE SHEET -->
+    <div id="page-balance" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Statements</div><h1>Balance Sheet</h1></div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="openBSModal()">+ Edit Items</button>
+          <button class="btn btn-ghost btn-sm" onclick="window.print()">Print</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>As at <span id="bsDate">Today</span></h3><div class="muted small" id="bsBiz">—</div></div>
+        <div id="balanceTable"></div>
+      </div>
+      <div class="help small muted">Balance Sheet automatically pulls Cash from transactions, Receivables/Payables from Expected Payments, and Loans from your active loans. Add fixed assets, inventory, capital, and any other items via "Edit Items".</div>
+    </div>
+
+    <!-- PNL -->
+    <div id="page-pnl" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Statements</div><h1>Profit & Loss</h1></div>
+        <div class="actions">
+          <select id="pnlPeriod" onchange="renderPnL()" style="padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)">
+            <option value="month">This Month</option>
+            <option value="quarter">This Quarter</option>
+            <option value="year">This Year</option>
+            <option value="all">All Time</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="window.print()">Print</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Profit & Loss Account</h3><div class="muted small" id="pnlPeriodLbl">—</div></div>
+        <div id="pnlTable"></div>
+      </div>
+    </div>
+
+    <!-- WORKING CAPITAL -->
+    <div id="page-working" class="page">
+      <div class="page-head"><div><div class="crumb">Statements</div><h1>Working Capital</h1></div></div>
+      <div class="card">
+        <div class="card-head"><h3>Working Capital Analysis</h3></div>
+        <div id="wcTable"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>What it means</h3></div>
+        <p class="small">Working Capital = Current Assets − Current Liabilities. Positive working capital means you can cover short-term obligations with short-term assets. For injection molding businesses, healthy working capital is critical because raw material (resins) often needs to be bought before customer payments arrive.</p>
+      </div>
+    </div>
+
+    <!-- RATIOS -->
+    <div id="page-ratios" class="page">
+      <div class="page-head"><div><div class="crumb">Statements</div><h1>Financial Ratios</h1></div></div>
+      <div class="grid grid-2" id="ratiosGrid"></div>
+    </div>
+
+    <!-- COMMON SIZE -->
+    <div id="page-commonsize" class="page">
+      <div class="page-head"><div><div class="crumb">Statements</div><h1>Common Size Statement</h1></div></div>
+      <div class="card"><div class="card-head"><h3>Common Size Balance Sheet</h3><div class="small muted">Each item as % of total</div></div><div id="csBalance"></div></div>
+      <div class="card"><div class="card-head"><h3>Common Size P&L</h3><div class="small muted">Each item as % of revenue</div></div><div id="csPnl"></div></div>
+    </div>
+
+    <!-- COMPARATIVE -->
+    <div id="page-comparative" class="page">
+      <div class="page-head"><div><div class="crumb">Statements</div><h1>Comparative Statement</h1></div></div>
+      <div class="card"><div class="card-head"><h3>Month-over-Month P&L Comparison</h3></div><div id="compTable"></div></div>
+    </div>
+
+    <!-- PRODUCTION (injection molding) -->
+    <div id="page-production" class="page">
+      <div class="page-head">
+        <div><div class="crumb">Business</div><h1>Production · Injection Molding</h1></div>
+        <div class="actions"><button class="btn" onclick="openProdModal()">+ Add Product</button></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Per-Piece Cost Calculator</h3></div>
+        <p class="small muted" style="margin-bottom:14px">Track cost per piece for each product — raw material, machine power, labour, mold amortization, and overhead. Compare with selling price to see real margin.</p>
+        <div id="prodTable"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Quick Cost Calculator</h3></div>
+        <div class="form-row">
+          <div class="field"><label>Part Weight (g)</label><input id="qcWt" type="number" step="0.01"></div>
+          <div class="field"><label>Resin Price (per kg)</label><input id="qcRp" type="number" step="0.01"></div>
+          <div class="field"><label>Cycle Time (sec)</label><input id="qcCt" type="number"></div>
+          <div class="field"><label>Machine Rate (per hr)</label><input id="qcMr" type="number"></div>
+          <div class="field"><label>Cavities</label><input id="qcCav" type="number" value="1"></div>
+          <div class="field"><label>Scrap %</label><input id="qcSc" type="number" value="3"></div>
+          <button class="btn" onclick="quickCost()">Calculate</button>
+        </div>
+        <div id="qcResult" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <!-- GROWTH -->
+    <div id="page-growth" class="page">
+      <div class="page-head"><div><div class="crumb">Business</div><h1>Growth Playbook · Injection Molding</h1></div></div>
+      <div class="card">
+        <div class="card-head"><h3>Personalised insights for your business</h3></div>
+        <div id="growthInsights"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Strategic moves to grow</h3></div>
+        <div class="tips-list" id="growthTips"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" class="page">
+      <div class="page-head"><div><div class="crumb">Account</div><h1>Settings</h1></div></div>
+      <div class="card">
+        <div class="card-head"><h3>Business Info</h3></div>
+        <div class="form-row">
+          <div class="field"><label>Your name</label><input id="setName" type="text"></div>
+          <div class="field"><label>Business name</label><input id="setBiz" type="text"></div>
+          <div class="field"><label>Currency</label>
+            <select id="setCurrency">
+              <option value="₹">Indian Rupee (₹)</option>
+              <option value="$">US Dollar ($)</option>
+              <option value="€">Euro (€)</option>
+              <option value="£">British Pound (£)</option>
+              <option value="¥">Japanese Yen (¥)</option>
+            </select>
+          </div>
+          <button class="btn" onclick="saveSettings()">Save</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Data Management</h3></div>
+        <p class="small muted" style="margin-bottom:12px">All data is stored locally in your browser. Export regularly as backup.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="exportData()">⬇ Export Backup (JSON)</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importInput').click()">⬆ Import Backup</button>
+          <input id="importInput" type="file" accept=".json" style="display:none" onchange="importData(event)">
+          <button class="btn btn-danger btn-sm" onclick="if(confirm('Wipe ALL data? This cannot be undone.'))wipeData()">Delete All Data</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Google Login</h3>
+          <span id="gStatusBadge"></span>
+        </div>
+        <p class="small muted" style="margin-bottom:14px">Connect a Google Client ID so anyone can sign in with their Google account instead of a username and password. Takes about 5 minutes to set up.</p>
+        <div class="form-row" style="align-items:flex-end">
+          <div class="field" style="flex:1">
+            <label>Google OAuth Client ID</label>
+            <input id="settingsClientId" type="text" placeholder="xxxx.apps.googleusercontent.com">
+          </div>
+          <button class="btn" onclick="saveGoogleClientIdFromSettings()">Save & Activate</button>
+          <button class="btn btn-ghost btn-sm btn-danger" onclick="removeGoogleClientId()">Remove</button>
+        </div>
+        <div class="gsetup-steps">
+          <strong style="font-size:13px">How to get your Client ID (free, ~5 minutes):</strong>
+          <ol style="margin-top:8px">
+            <li>Go to <a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a> and sign in with your Google account</li>
+            <li>Click <strong>Select a project</strong> → <strong>New Project</strong> → give it any name → Create</li>
+            <li>In the left menu go to <strong>APIs & Services → OAuth consent screen</strong></li>
+            <li>Choose <strong>External</strong> → Fill in App name (e.g. Ledger House), your email → Save</li>
+            <li>Go to <strong>APIs & Services → Credentials</strong> → <strong>+ Create Credentials → OAuth Client ID</strong></li>
+            <li>Application type: <strong>Web application</strong></li>
+            <li>Under <em>Authorised JavaScript origins</em> add your site URL (e.g. <code>https://yourname.netlify.app</code>) and also <code>http://localhost</code> for local testing</li>
+            <li>Click Create → Copy the <strong>Client ID</strong> (ends in <code>.apps.googleusercontent.com</code>)</li>
+            <li>Paste it in the field above and click Save & Activate</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-bg" id="modalOnboard">
+  <div class="modal" style="max-width:420px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div id="obAvatarWrap"></div>
+      <div>
+        <h3 style="margin-bottom:2px">Welcome to Ledger House!</h3>
+        <p class="small muted">Signed in as <strong id="obEmail">—</strong></p>
+      </div>
+    </div>
+    <p class="small" style="margin-bottom:14px;color:var(--ink-2)">Quick setup — just tell us your business name and preferred currency.</p>
+    <div class="field"><label>Your name</label><input id="obName" type="text"></div>
+    <div class="field"><label>Business name</label><input id="obBiz" type="text" placeholder="e.g. ABC Polymers Pvt Ltd"></div>
+    <div class="field"><label>Currency</label>
+      <select id="obCurrency">
+        <option value="₹">Indian Rupee (₹)</option>
+        <option value="$">US Dollar ($)</option>
+        <option value="€">Euro (€)</option>
+        <option value="£">British Pound (£)</option>
+        <option value="¥">Japanese Yen (¥)</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button class="btn btn-block" onclick="completeGoogleOnboard()">Enter my books →</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="modalTx">
+  <div class="modal">
+    <h3 id="modalTxTitle">Add Transaction</h3>
+    <div class="form-row">
+      <div class="field"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+      <div class="field"><label>Date</label><input id="txDate" type="date"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Category</label>
+        <select id="txCat">
+          <option>Sales / Revenue</option>
+          <option>Raw Material (Resins)</option>
+          <option>Masterbatch / Additives</option>
+          <option>Electricity / Power</option>
+          <option>Salaries / Wages</option>
+          <option>Machine Maintenance</option>
+          <option>Mold / Tooling</option>
+          <option>Rent</option>
+          <option>Transport / Logistics</option>
+          <option>Packaging</option>
+          <option>Office / Admin</option>
+          <option>Bank / Interest</option>
+          <option>Taxes</option>
+          <option>Marketing</option>
+          <option>Other Income</option>
+          <option>Other Expense</option>
+        </select>
+      </div>
+      <div class="field"><label>Amount</label><input id="txAmt" type="number" step="0.01"></div>
+    </div>
+    <div class="field"><label>Description / Notes</label><input id="txNote" type="text" placeholder="e.g. PP granules 2 bags, Customer XYZ inv #142"></div>
+    <input type="hidden" id="txId">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalTx')">Cancel</button>
+      <button class="btn" onclick="saveTx()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalEmp">
+  <div class="modal">
+    <h3>Employee</h3>
+    <div class="form-row">
+      <div class="field"><label>Name</label><input id="empName" type="text"></div>
+      <div class="field"><label>Role</label><input id="empRole" type="text" placeholder="Operator / Helper / Supervisor"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Monthly Salary</label><input id="empSal" type="number"></div>
+      <div class="field"><label>Joined Date</label><input id="empJoin" type="date"></div>
+    </div>
+    <input type="hidden" id="empId">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalEmp')">Cancel</button>
+      <button class="btn" onclick="saveEmp()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalLoan">
+  <div class="modal">
+    <h3>Loan</h3>
+    <div class="field"><label>Loan name</label><input id="lnName" type="text" placeholder="e.g. Gold Loan – Muthoot, Machine Loan – SBI"></div>
+    <div class="form-row">
+      <div class="field"><label>Repayment Frequency</label>
+        <select id="lnFreq" onchange="updateLoanForm()">
+          <option value="monthly">Monthly EMI</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="half-yearly">Half-Yearly</option>
+          <option value="yearly">Yearly</option>
+          <option value="bullet">Bullet — One Payment at Maturity</option>
+        </select>
+      </div>
+      <div class="field" id="lnIntTypeField" style="display:none"><label>Interest Type</label>
+        <select id="lnIntType">
+          <option value="simple">Simple Interest (typical for gold loans)</option>
+          <option value="compound">Compound Interest</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Principal</label><input id="lnP" type="number"></div>
+      <div class="field"><label>Annual Rate %</label><input id="lnR" type="number" step="0.01"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label id="lnNLbl">Tenure (months)</label><input id="lnN" type="number" placeholder="12 = 1yr, 60 = 5yr"></div>
+      <div class="field"><label>Start Date</label><input id="lnStart" type="date"></div>
+    </div>
+    <div class="field" id="lnDayField"><label id="lnDayLbl">Payment Day of Month (1–28)</label><input id="lnDay" type="number" min="1" max="28" value="5"></div>
+    <div id="lnPreview" class="alert" style="display:none;margin-top:6px"></div>
+    <input type="hidden" id="lnId">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalLoan')">Cancel</button>
+      <button class="btn" onclick="saveLoan()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalPay">
+  <div class="modal">
+    <h3>Expected Payment</h3>
+    <div class="form-row">
+      <div class="field"><label>Direction</label><select id="payDir"><option value="in">Incoming (Receivable)</option><option value="out">Outgoing (Payable)</option></select></div>
+      <div class="field"><label>Due Date</label><input id="payDate" type="date"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Party</label><input id="payParty" type="text" placeholder="Customer / Supplier name"></div>
+      <div class="field"><label>Amount</label><input id="payAmt" type="number" step="0.01"></div>
+    </div>
+    <div class="field"><label>Description</label><input id="payNote" type="text"></div>
+    <div class="field"><label>Status</label><select id="payStat"><option value="pending">Pending</option><option value="paid">Settled</option></select></div>
+    <input type="hidden" id="payId">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalPay')">Cancel</button>
+      <button class="btn" onclick="savePay()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBS">
+  <div class="modal" style="max-width:640px">
+    <h3>Edit Balance Sheet Items</h3>
+    <p class="small muted" style="margin-bottom:14px">Cash, Receivables, Payables, and Loans are calculated automatically. Add other items here (fixed assets, inventory, capital, etc.).</p>
+    <div id="bsItems"></div>
+    <div class="form-row" style="margin-top:14px">
+      <div class="field"><label>Category</label>
+        <select id="bsCat">
+          <optgroup label="Assets">
+            <option value="fixed_asset">Fixed Asset (Machine, Mold, Building)</option>
+            <option value="inventory">Inventory (Raw material, FG)</option>
+            <option value="other_current_asset">Other Current Asset</option>
+            <option value="other_asset">Other Asset</option>
+          </optgroup>
+          <optgroup label="Liabilities">
+            <option value="other_current_liability">Other Current Liability</option>
+            <option value="other_liability">Other Long-term Liability</option>
+          </optgroup>
+          <optgroup label="Equity">
+            <option value="capital">Owner's Capital</option>
+            <option value="reserves">Reserves & Surplus</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label>Name</label><input id="bsName" type="text"></div>
+      <div class="field"><label>Amount</label><input id="bsAmt" type="number"></div>
+      <button class="btn btn-sm" onclick="addBSItem()">Add</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalBS')">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalProd">
+  <div class="modal">
+    <h3>Product / Part</h3>
+    <div class="field"><label>Product name</label><input id="pdName" type="text" placeholder="e.g. Bottle Cap 28mm"></div>
+    <div class="form-row">
+      <div class="field"><label>Part Weight (g)</label><input id="pdWt" type="number" step="0.01"></div>
+      <div class="field"><label>Resin Cost (per kg)</label><input id="pdRp" type="number" step="0.01"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Cycle Time (sec)</label><input id="pdCt" type="number"></div>
+      <div class="field"><label>Cavities</label><input id="pdCav" type="number" value="1"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Machine Rate (per hr)</label><input id="pdMr" type="number"></div>
+      <div class="field"><label>Scrap %</label><input id="pdSc" type="number" value="3"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Other Cost / pc</label><input id="pdOth" type="number" step="0.01" value="0"></div>
+      <div class="field"><label>Selling Price / pc</label><input id="pdSp" type="number" step="0.01"></div>
+    </div>
+    <input type="hidden" id="pdId">
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalProd')">Cancel</button>
+      <button class="btn" onclick="saveProd()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   LEDGER HOUSE — Accounting App
+   All data persisted to localStorage
+============================================================ */
+
+// ---------- STORAGE ----------
+const LS = {
+  users: 'lh_users_v1',
+  session: 'lh_session_v1',
+  data: u => 'lh_data_' + u
+};
+
+let CURRENT = null;     // username
+let DATA = null;        // per-user data object
+let CUR = '₹';          // currency symbol
+
+// ---------- AUTH ----------
+function getUsers(){ return JSON.parse(localStorage.getItem(LS.users) || '{}'); }
+function setUsers(u){ localStorage.setItem(LS.users, JSON.stringify(u)); }
+
+function showLogin(){
+  document.getElementById('loginBox').style.display='block';
+  document.getElementById('signupBox').style.display='none';
+}
+function showSignup(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('signupBox').style.display='block';
+}
+
+function doSignup(){
+  const name = document.getElementById('suName').value.trim();
+  const biz  = document.getElementById('suBiz').value.trim();
+  const u    = document.getElementById('suUser').value.trim().toLowerCase();
+  const p    = document.getElementById('suPass').value;
+  const c    = document.getElementById('suCurrency').value;
+  const msg  = document.getElementById('signupMsg');
+  if(!name||!biz||!u||!p){ msg.innerHTML='<div class="msg msg-err">Fill all fields.</div>'; return; }
+  if(p.length<4){ msg.innerHTML='<div class="msg msg-err">Password must be ≥ 4 characters.</div>'; return; }
+  const users = getUsers();
+  if(users[u]){ msg.innerHTML='<div class="msg msg-err">Username already exists.</div>'; return; }
+  users[u] = { name, biz, pass: btoa(p), currency: c, created: Date.now() };
+  setUsers(users);
+  // init data
+  const fresh = { name, biz, currency: c, transactions:[], employees:[], loans:[], payments:[], bsItems:[], products:[] };
+  localStorage.setItem(LS.data(u), JSON.stringify(fresh));
+  localStorage.setItem(LS.session, u);
+  loadApp(u);
+}
+
+function doLogin(){
+  const u = document.getElementById('loginUser').value.trim().toLowerCase();
+  const p = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  const users = getUsers();
+  if(!users[u] || users[u].pass !== btoa(p)){
+    msg.innerHTML='<div class="msg msg-err">Wrong username or password.</div>'; return;
+  }
+  localStorage.setItem(LS.session, u);
+  loadApp(u);
+}
+
+function logout(){
+  localStorage.removeItem(LS.session);
+  CURRENT=null; DATA=null;
+  document.getElementById('appPage').classList.remove('active');
+  document.getElementById('authPage').style.display='flex';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+
+function loadApp(u){
+  CURRENT = u;
+  const users = getUsers();
+  const userInfo = users[u];
+  CUR = userInfo.currency || '₹';
+  DATA = JSON.parse(localStorage.getItem(LS.data(u)) || '{}');
+  if(!DATA.transactions) DATA.transactions=[];
+  if(!DATA.employees) DATA.employees=[];
+  if(!DATA.loans) DATA.loans=[];
+  if(!DATA.payments) DATA.payments=[];
+  if(!DATA.bsItems) DATA.bsItems=[];
+  if(!DATA.products) DATA.products=[];
+  if(!DATA.name) DATA.name = userInfo.name;
+  if(!DATA.biz)  DATA.biz  = userInfo.biz;
+  if(!DATA.currency) DATA.currency = CUR;
+  saveData();
+
+  document.getElementById('authPage').style.display='none';
+  document.getElementById('appPage').classList.add('active');
+  document.getElementById('sideName').textContent = DATA.name;
+  document.getElementById('sideBiz').textContent  = DATA.biz;
+  document.getElementById('bsBiz').textContent    = DATA.biz;
+  document.getElementById('setName').value = DATA.name;
+  document.getElementById('setBiz').value  = DATA.biz;
+  document.getElementById('setCurrency').value = DATA.currency;
+
+  // Sidebar avatar
+  const avatarWrap = document.getElementById('sideAvatar');
+  const emailEl    = document.getElementById('sideEmail');
+  if(DATA.picture){
+    avatarWrap.innerHTML = `<img src="${esc(DATA.picture)}" class="avatar" onerror="this.parentNode.innerHTML='<div class=avatar-placeholder>${(DATA.name||'?')[0].toUpperCase()}</div>'">`;
+  } else {
+    avatarWrap.innerHTML = `<div class="avatar-placeholder">${(DATA.name||'?')[0].toUpperCase()}</div>`;
+  }
+  if(emailEl) emailEl.textContent = DATA.email || '';
+
+  // Settings page
+  const cid = getGClientId();
+  const cidInput = document.getElementById('settingsClientId');
+  if(cidInput) cidInput.value = cid;
+  updateGStatusBadge();
+
+  goto('dashboard');
+}
+
+function saveData(){
+  if(!CURRENT) return;
+  localStorage.setItem(LS.data(CURRENT), JSON.stringify(DATA));
+}
+
+// ---------- HELPERS ----------
+function fmt(n){
+  if(n===null||n===undefined||isNaN(n)) return CUR+'0';
+  const abs = Math.abs(n);
+  let s;
+  if(CUR==='₹'){
+    // Indian numbering: 12,34,56,789.00
+    const fixed = abs.toFixed(2);
+    const [whole,dec] = fixed.split('.');
+    const lastThree = whole.slice(-3);
+    const other = whole.slice(0,-3);
+    s = other ? other.replace(/\B(?=(\d{2})+(?!\d))/g,',') + ',' + lastThree : lastThree;
+    s = s + '.' + dec;
+  } else {
+    s = abs.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  }
+  return (n<0?'-':'') + CUR + s;
+}
+function fmt0(n){
+  if(n===null||n===undefined||isNaN(n)) return CUR+'0';
+  return fmt(Math.round(n)).replace('.00','');
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function thisMonth(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function inMonth(dateStr, ym){ return dateStr && dateStr.startsWith(ym); }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+// ---------- NAVIGATION ----------
+function goto(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const pg = document.getElementById('page-'+p);
+  if(pg) pg.classList.add('active');
+  const nv = document.querySelector('.nav-item[data-page="'+p+'"]');
+  if(nv) nv.classList.add('active');
+  // render
+  if(p==='dashboard') renderDashboard();
+  if(p==='transactions') renderTransactions();
+  if(p==='salaries') renderEmployees();
+  if(p==='loans') renderLoans();
+  if(p==='payments') renderPayments();
+  if(p==='balance') renderBalance();
+  if(p==='pnl') renderPnL();
+  if(p==='working') renderWorking();
+  if(p==='ratios') renderRatios();
+  if(p==='commonsize') renderCommonSize();
+  if(p==='comparative') renderComparative();
+  if(p==='production') renderProduction();
+  if(p==='growth') renderGrowth();
+}
+
+// ---------- MODALS ----------
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-bg').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('show'); });
+});
+
+// ---------- TRANSACTIONS ----------
+function openTxModal(id){
+  document.getElementById('txId').value = id||'';
+  if(id){
+    const t = DATA.transactions.find(x=>x.id===id);
+    if(!t) return;
+    document.getElementById('modalTxTitle').textContent = 'Edit Transaction';
+    document.getElementById('txType').value = t.type;
+    document.getElementById('txDate').value = t.date;
+    document.getElementById('txCat').value  = t.category;
+    document.getElementById('txAmt').value  = t.amount;
+    document.getElementById('txNote').value = t.note;
+  } else {
+    document.getElementById('modalTxTitle').textContent = 'Add Transaction';
+    document.getElementById('txType').value = 'income';
+    document.getElementById('txDate').value = today();
+    document.getElementById('txCat').value  = 'Sales / Revenue';
+    document.getElementById('txAmt').value  = '';
+    document.getElementById('txNote').value = '';
+  }
+  openModal('modalTx');
+}
+
+function saveTx(){
+  const id = document.getElementById('txId').value;
+  const t = {
+    id: id || uid(),
+    type: document.getElementById('txType').value,
+    date: document.getElementById('txDate').value || today(),
+    category: document.getElementById('txCat').value,
+    amount: parseFloat(document.getElementById('txAmt').value)||0,
+    note: document.getElementById('txNote').value.trim()
+  };
+  if(t.amount<=0){ alert('Enter a positive amount'); return; }
+  if(id){
+    const i = DATA.transactions.findIndex(x=>x.id===id);
+    if(i>=0) DATA.transactions[i] = t;
+  } else {
+    DATA.transactions.push(t);
+  }
+  saveData();
+  closeModal('modalTx');
+  renderTransactions();
+  renderDashboard();
+}
+
+function deleteTx(id){
+  if(!confirm('Delete this transaction?')) return;
+  DATA.transactions = DATA.transactions.filter(x=>x.id!==id);
+  saveData(); renderTransactions(); renderDashboard();
+}
+
+function renderTransactions(){
+  const filter = document.getElementById('txFilter').value;
+  const catSel = document.getElementById('txCatFilter');
+  // populate categories
+  const cats = [...new Set(DATA.transactions.map(t=>t.category))];
+  const prev = catSel.value;
+  catSel.innerHTML = '<option value="all">All categories</option>' + cats.map(c=>`<option>${esc(c)}</option>`).join('');
+  if(cats.includes(prev)) catSel.value = prev;
+  const catF = catSel.value;
+
+  let txs = [...DATA.transactions].sort((a,b)=>b.date.localeCompare(a.date));
+  if(filter!=='all') txs = txs.filter(t=>t.type===filter);
+  if(catF!=='all') txs = txs.filter(t=>t.category===catF);
+
+  let inSum=0, exSum=0;
+  DATA.transactions.forEach(t=>{ if(t.type==='income') inSum+=t.amount; else exSum+=t.amount; });
+  document.getElementById('txTotalIn').textContent = fmt(inSum);
+  document.getElementById('txTotalEx').textContent = fmt(exSum);
+  document.getElementById('txTotalNet').textContent = fmt(inSum-exSum);
+
+  if(txs.length===0){
+    document.getElementById('txTable').innerHTML = '<p class="muted small center" style="padding:30px">No transactions yet. Click "Add Transaction" to start.</p>';
+    return;
+  }
+  let h = '<table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th class="num">Amount</th><th></th></tr></thead><tbody>';
+  txs.forEach(t=>{
+    h += `<tr>
+      <td>${t.date}</td>
+      <td><span class="tag tag-${t.type==='income'?'income':'expense'}">${t.type}</span></td>
+      <td>${esc(t.category)}</td>
+      <td>${esc(t.note)||'—'}</td>
+      <td class="num ${t.type==='income'?'pos':'neg'}">${t.type==='income'?'+':'−'}${fmt(t.amount)}</td>
+      <td>
+        <button class="icon-btn" onclick="openTxModal('${t.id}')">edit</button>
+        <button class="icon-btn" onclick="deleteTx('${t.id}')">×</button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('txTable').innerHTML = h;
+}
+
+// ---------- EMPLOYEES ----------
+function openEmpModal(id){
+  document.getElementById('empId').value = id||'';
+  if(id){
+    const e = DATA.employees.find(x=>x.id===id);
+    document.getElementById('empName').value = e.name;
+    document.getElementById('empRole').value = e.role;
+    document.getElementById('empSal').value = e.salary;
+    document.getElementById('empJoin').value = e.joined;
+  } else {
+    ['empName','empRole','empSal'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('empJoin').value = today();
+  }
+  openModal('modalEmp');
+}
+function saveEmp(){
+  const id = document.getElementById('empId').value;
+  const e = {
+    id: id||uid(),
+    name: document.getElementById('empName').value.trim(),
+    role: document.getElementById('empRole').value.trim(),
+    salary: parseFloat(document.getElementById('empSal').value)||0,
+    joined: document.getElementById('empJoin').value || today()
+  };
+  if(!e.name||e.salary<=0){ alert('Enter name and salary'); return; }
+  if(id){ const i=DATA.employees.findIndex(x=>x.id===id); if(i>=0) DATA.employees[i]=e; }
+  else DATA.employees.push(e);
+  saveData(); closeModal('modalEmp'); renderEmployees(); renderDashboard();
+}
+function deleteEmp(id){
+  if(!confirm('Remove employee?')) return;
+  DATA.employees = DATA.employees.filter(x=>x.id!==id);
+  saveData(); renderEmployees();
+}
+function paySalary(id){
+  const e = DATA.employees.find(x=>x.id===id);
+  if(!e) return;
+  if(!confirm(`Record salary payment of ${fmt(e.salary)} for ${e.name}?`)) return;
+  DATA.transactions.push({ id:uid(), type:'expense', date:today(), category:'Salaries / Wages', amount:e.salary, note:'Salary - '+e.name });
+  saveData(); renderEmployees(); renderDashboard();
+  alert('Recorded.');
+}
+function renderEmployees(){
+  const total = DATA.employees.reduce((s,e)=>s+e.salary,0);
+  document.getElementById('empCount').textContent = DATA.employees.length;
+  document.getElementById('empMonthly').textContent = fmt(total);
+  // paid this month
+  const ym = thisMonth();
+  const paid = DATA.transactions.filter(t=>t.category==='Salaries / Wages' && inMonth(t.date,ym)).reduce((s,t)=>s+t.amount,0);
+  document.getElementById('empPaid').textContent = fmt(paid);
+
+  if(DATA.employees.length===0){
+    document.getElementById('empTable').innerHTML = '<p class="muted small center" style="padding:30px">No employees yet.</p>';
+    return;
+  }
+  let h = '<table><thead><tr><th>Name</th><th>Role</th><th>Joined</th><th class="num">Monthly Salary</th><th></th></tr></thead><tbody>';
+  DATA.employees.forEach(e=>{
+    h += `<tr>
+      <td><strong>${esc(e.name)}</strong></td>
+      <td>${esc(e.role)||'—'}</td>
+      <td>${e.joined}</td>
+      <td class="num">${fmt(e.salary)}</td>
+      <td>
+        <button class="btn btn-sm" onclick="paySalary('${e.id}')">Pay</button>
+        <button class="icon-btn" onclick="openEmpModal('${e.id}')">edit</button>
+        <button class="icon-btn" onclick="deleteEmp('${e.id}')">×</button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('empTable').innerHTML = h;
+}
+
+// ---------- LOANS / EMI ----------
+function calcPayment(P, annR, tenureM, freq, intType){
+  // Returns: {payment, totalPayable, totalInterest, totalPeriods, periodsPerYear, label}
+  if(freq === 'bullet'){
+    const years = tenureM/12;
+    let totalPayable, totalInterest;
+    if(intType === 'compound'){
+      totalPayable = P * Math.pow(1 + annR/100, years);
+      totalInterest = totalPayable - P;
+    } else {
+      totalInterest = P * (annR/100) * years;
+      totalPayable = P + totalInterest;
+    }
+    return {
+      payment: totalPayable, totalPayable, totalInterest,
+      totalPeriods: 1, periodsPerYear: 1/years,
+      label: 'Bullet — one payment'
+    };
+  }
+  const ppy = {monthly:12, quarterly:4, 'half-yearly':2, yearly:1}[freq] || 12;
+  const monthsPerPeriod = 12/ppy;
+  const totalPeriods = Math.max(Math.round(tenureM/monthsPerPeriod), 1);
+  const r = annR/ppy/100;
+  let payment;
+  if(r === 0) payment = P/totalPeriods;
+  else payment = P*r*Math.pow(1+r,totalPeriods)/(Math.pow(1+r,totalPeriods)-1);
+  const totalPayable = payment*totalPeriods;
+  return {
+    payment, totalPayable, totalInterest: totalPayable-P,
+    totalPeriods, periodsPerYear: ppy,
+    label: {monthly:'per month', quarterly:'per quarter', 'half-yearly':'per half-year', yearly:'per year'}[freq]
+  };
+}
+
+// Backward-compat for old monthly-only EMI calls
+function calcEMIValue(P, annR, n){
+  return calcPayment(P, annR, n, 'monthly').payment;
+}
+
+function calcEMI(){
+  const P = parseFloat(document.getElementById('emiP').value)||0;
+  const R = parseFloat(document.getElementById('emiR').value)||0;
+  const N = parseInt(document.getElementById('emiN').value)||0;
+  const F = document.getElementById('emiF').value;
+  if(P<=0||R<=0||N<=0){ document.getElementById('emiResult').innerHTML='<p class="muted small">Enter values</p>'; return; }
+  const c = calcPayment(P, R, N, F, 'simple');
+  const isBullet = F==='bullet';
+  document.getElementById('emiResult').innerHTML = `
+    <div class="grid grid-3">
+      <div class="stat"><div class="stat-label">${isBullet?'Single Payment at Maturity':'Payment '+c.label}</div><div class="stat-value">${fmt(c.payment)}</div></div>
+      <div class="stat warn"><div class="stat-label">Total Interest</div><div class="stat-value">${fmt(c.totalInterest)}</div></div>
+      <div class="stat gold"><div class="stat-label">Total Payable</div><div class="stat-value">${fmt(c.totalPayable)}</div></div>
+    </div>
+    ${isBullet?`<p class="small muted" style="margin-top:10px">Maturity in ${N} months (${(N/12).toFixed(1)} years). Simple interest assumed — typical for gold loans.</p>`:`<p class="small muted" style="margin-top:10px">${c.totalPeriods} payments of ${fmt(c.payment)} over ${N} months.</p>`}`;
+}
+
+function updateLoanForm(){
+  const f = document.getElementById('lnFreq').value;
+  document.getElementById('lnIntTypeField').style.display = (f==='bullet') ? 'block' : 'none';
+  document.getElementById('lnDayLbl').textContent = (f==='bullet') ? 'Maturity Day of Month (1–28)' : 'Payment Day of Month (1–28)';
+}
+
+function openLoanModal(id){
+  document.getElementById('lnId').value = id||'';
+  if(id){
+    const l = DATA.loans.find(x=>x.id===id);
+    document.getElementById('lnName').value = l.name;
+    document.getElementById('lnFreq').value = l.frequency || 'monthly';
+    document.getElementById('lnIntType').value = l.intType || 'simple';
+    document.getElementById('lnP').value = l.principal;
+    document.getElementById('lnR').value = l.rate;
+    document.getElementById('lnN').value = l.tenure;
+    document.getElementById('lnStart').value = l.start;
+    document.getElementById('lnDay').value = l.day;
+  } else {
+    ['lnName','lnP','lnR','lnN'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('lnFreq').value='monthly';
+    document.getElementById('lnIntType').value='simple';
+    document.getElementById('lnStart').value = today();
+    document.getElementById('lnDay').value = 5;
+  }
+  updateLoanForm();
+  openModal('modalLoan');
+}
+
+function saveLoan(){
+  const id = document.getElementById('lnId').value;
+  const l = {
+    id: id||uid(),
+    name: document.getElementById('lnName').value.trim(),
+    frequency: document.getElementById('lnFreq').value,
+    intType: document.getElementById('lnIntType').value,
+    principal: parseFloat(document.getElementById('lnP').value)||0,
+    rate: parseFloat(document.getElementById('lnR').value)||0,
+    tenure: parseInt(document.getElementById('lnN').value)||0,
+    start: document.getElementById('lnStart').value || today(),
+    day: parseInt(document.getElementById('lnDay').value)||5,
+    paidPeriods: 0
+  };
+  if(!l.name||l.principal<=0||l.rate<=0||l.tenure<=0){ alert('Fill all fields'); return; }
+  if(id){
+    const i = DATA.loans.findIndex(x=>x.id===id);
+    if(i>=0){
+      l.paidPeriods = DATA.loans[i].paidPeriods ?? DATA.loans[i].paidMonths ?? 0;
+      DATA.loans[i] = l;
+    }
+  } else DATA.loans.push(l);
+  saveData(); closeModal('modalLoan'); renderLoans(); renderDashboard();
+}
+function deleteLoan(id){
+  if(!confirm('Delete loan record?')) return;
+  DATA.loans = DATA.loans.filter(x=>x.id!==id);
+  saveData(); renderLoans();
+}
+function payEMI(id){
+  const l = DATA.loans.find(x=>x.id===id); if(!l) return;
+  const s = loanStats(l);
+  const label = l.frequency==='bullet' ? 'Bullet maturity payment' : 'Payment ('+l.frequency+')';
+  if(s.remainP<=0){ alert('Loan already fully paid.'); return; }
+  if(!confirm(`Record ${label} of ${fmt(s.payment)} for "${l.name}"?`)) return;
+  DATA.transactions.push({ id:uid(), type:'expense', date:today(), category:'Bank / Interest', amount:s.payment, note:label+' — '+l.name });
+  l.paidPeriods = (l.paidPeriods ?? l.paidMonths ?? 0)+1;
+  delete l.paidMonths;
+  saveData(); renderLoans(); renderDashboard();
+}
+
+function loanStats(l){
+  const freq = l.frequency || 'monthly';
+  const paid = l.paidPeriods ?? l.paidMonths ?? 0;
+  const intType = l.intType || 'simple';
+  const c = calcPayment(l.principal, l.rate, l.tenure, freq, intType);
+  const totalP = c.totalPeriods;
+  const remainP = Math.max(totalP - paid, 0);
+
+  let outstanding, periodInt, periodPr;
+
+  if(freq === 'bullet'){
+    if(paid >= 1){
+      outstanding = 0; periodInt = 0; periodPr = 0;
+    } else {
+      // Accrued interest based on elapsed time from start to today (capped at tenure)
+      const elapsedM = Math.min(Math.max(monthsBetween(l.start, today()),0), l.tenure);
+      let accrued;
+      if(intType === 'compound'){
+        accrued = l.principal * (Math.pow(1+l.rate/100, elapsedM/12) - 1);
+      } else {
+        accrued = l.principal * (l.rate/100) * (elapsedM/12);
+      }
+      outstanding = l.principal + accrued;
+      periodInt = l.principal * (l.rate/100/12); // monthly accrual
+      periodPr = 0;
+    }
+  } else {
+    const ppy = c.periodsPerYear;
+    const r = l.rate/ppy/100;
+    let bal = l.principal;
+    for(let i=0;i<paid;i++){
+      const ip = bal*r; const pp = c.payment-ip; bal -= pp;
+    }
+    bal = Math.max(bal,0);
+    outstanding = bal;
+    periodInt = bal*r; // interest for next period
+    periodPr  = c.payment - periodInt;
+  }
+
+  // monthly equivalents for dashboard summaries
+  const monthsPerPeriod = freq==='bullet' ? l.tenure : 12/c.periodsPerYear;
+  const monthlyEquivPayment = c.payment / monthsPerPeriod;
+  const monthlyEquivInterest = freq==='bullet' ? periodInt : periodInt/monthsPerPeriod;
+
+  return {
+    payment: c.payment,
+    emi: c.payment,                    // backward compat
+    paidP: paid, paidM: paid,           // backward compat
+    remainP, remainM: remainP,          // backward compat
+    outstanding,
+    periodInt, periodPr,
+    monthInt: monthlyEquivInterest,     // monthly equivalent for dashboard
+    monthlyEquivPayment,
+    totalPeriods: totalP,
+    frequency: freq,
+    label: c.label,
+    monthsPerPeriod
+  };
+}
+
+function monthsBetween(start, end){
+  const s = new Date(start), e = new Date(end);
+  return (e.getFullYear()-s.getFullYear())*12 + (e.getMonth()-s.getMonth());
+}
+function addMonths(dateStr, months){
+  const d = new Date(dateStr);
+  d.setMonth(d.getMonth()+months);
+  return d.toISOString().slice(0,10);
+}
+function nextDueDate(l){
+  const freq = l.frequency || 'monthly';
+  const paid = l.paidPeriods ?? l.paidMonths ?? 0;
+  const monthsPerPeriod = freq==='bullet' ? l.tenure : {monthly:1, quarterly:3, 'half-yearly':6, yearly:12}[freq];
+  return addMonths(l.start, (paid+1)*monthsPerPeriod);
+}
+
+function renderLoans(){
+  let totalOut=0, totalEmiMonthly=0, totalIntMonthly=0;
+  DATA.loans.forEach(l=>{
+    const s = loanStats(l);
+    totalOut += s.outstanding;
+    totalEmiMonthly += s.monthlyEquivPayment;
+    totalIntMonthly += s.monthInt;
+  });
+  document.getElementById('loanOut').textContent = fmt(totalOut);
+  document.getElementById('loanEmi').textContent = fmt(totalEmiMonthly);
+  document.getElementById('loanInt').textContent = fmt(totalIntMonthly);
+
+  if(DATA.loans.length===0){
+    document.getElementById('loanTable').innerHTML = '<p class="muted small center" style="padding:30px">No loans yet.</p>';
+    return;
+  }
+  const freqLabel = {monthly:'Monthly', quarterly:'Quarterly', 'half-yearly':'Half-Yearly', yearly:'Yearly', bullet:'Bullet'};
+  let h = '<table><thead><tr><th>Loan</th><th>Type</th><th class="num">Principal</th><th class="num">Rate</th><th class="num">Payment</th><th class="num">Paid / Total</th><th class="num">Outstanding</th><th>Next Due</th><th></th></tr></thead><tbody>';
+  DATA.loans.forEach(l=>{
+    const s = loanStats(l);
+    const isBullet = l.frequency === 'bullet';
+    const next = nextDueDate(l);
+    const overdue = s.remainP>0 && next < today();
+    h += `<tr>
+      <td><strong>${esc(l.name)}</strong><div class="small muted">${isBullet?'Matures '+next:'Started '+l.start}</div></td>
+      <td><span class="tag ${isBullet?'tag-pending':'tag-paid'}">${freqLabel[l.frequency]||'Monthly'}</span>${isBullet?'<div class="small muted">'+(l.intType||'simple')+' int.</div>':''}</td>
+      <td class="num">${fmt(l.principal)}</td>
+      <td class="num">${l.rate}%</td>
+      <td class="num"><strong>${fmt(s.payment)}</strong><div class="small muted">${s.label}</div></td>
+      <td class="num">${s.paidP} / ${s.totalPeriods}</td>
+      <td class="num"><strong>${fmt(s.outstanding)}</strong></td>
+      <td>${s.remainP===0?'<span class="tag tag-paid">Closed</span>':`<div>${next}</div><div class="small ${overdue?'neg':'muted'}">${overdue?'overdue':daysBetween(today(),next)+'d'}</div>`}</td>
+      <td>
+        ${s.remainP>0?`<button class="btn btn-sm" onclick="payEMI('${l.id}')">Pay</button>`:''}
+        <button class="icon-btn" onclick="openLoanModal('${l.id}')">edit</button>
+        <button class="icon-btn" onclick="deleteLoan('${l.id}')">×</button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('loanTable').innerHTML = h;
+}
+
+// ---------- PAYMENTS ----------
+function openPayModal(id){
+  document.getElementById('payId').value = id||'';
+  if(id){
+    const p = DATA.payments.find(x=>x.id===id);
+    document.getElementById('payDir').value = p.direction;
+    document.getElementById('payDate').value = p.due;
+    document.getElementById('payParty').value = p.party;
+    document.getElementById('payAmt').value = p.amount;
+    document.getElementById('payNote').value = p.note;
+    document.getElementById('payStat').value = p.status;
+  } else {
+    document.getElementById('payDir').value='in';
+    document.getElementById('payDate').value=today();
+    ['payParty','payAmt','payNote'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('payStat').value='pending';
+  }
+  openModal('modalPay');
+}
+function savePay(){
+  const id = document.getElementById('payId').value;
+  const p = {
+    id: id||uid(),
+    direction: document.getElementById('payDir').value,
+    due: document.getElementById('payDate').value || today(),
+    party: document.getElementById('payParty').value.trim(),
+    amount: parseFloat(document.getElementById('payAmt').value)||0,
+    note: document.getElementById('payNote').value.trim(),
+    status: document.getElementById('payStat').value
+  };
+  if(!p.party||p.amount<=0){ alert('Fill party and amount'); return; }
+  if(id){ const i=DATA.payments.findIndex(x=>x.id===id); if(i>=0) DATA.payments[i]=p; }
+  else DATA.payments.push(p);
+  saveData(); closeModal('modalPay'); renderPayments(); renderDashboard();
+}
+function deletePay(id){
+  if(!confirm('Delete?')) return;
+  DATA.payments = DATA.payments.filter(x=>x.id!==id);
+  saveData(); renderPayments();
+}
+function settlePay(id){
+  const p = DATA.payments.find(x=>x.id===id); if(!p) return;
+  if(!confirm(`Mark as settled and record transaction of ${fmt(p.amount)}?`)) return;
+  p.status='paid';
+  DATA.transactions.push({
+    id:uid(), date:today(),
+    type: p.direction==='in'?'income':'expense',
+    category: p.direction==='in'?'Sales / Revenue':'Other Expense',
+    amount: p.amount,
+    note: (p.direction==='in'?'Received from ':'Paid to ') + p.party + (p.note?' — '+p.note:'')
+  });
+  saveData(); renderPayments(); renderDashboard();
+}
+
+function renderPayments(){
+  const pending = DATA.payments.filter(p=>p.status==='pending');
+  const inSum  = pending.filter(p=>p.direction==='in').reduce((s,p)=>s+p.amount,0);
+  const outSum = pending.filter(p=>p.direction==='out').reduce((s,p)=>s+p.amount,0);
+  document.getElementById('payIn').textContent = fmt(inSum);
+  document.getElementById('payOut').textContent = fmt(outSum);
+  document.getElementById('payNet').textContent = fmt(inSum-outSum);
+
+  if(DATA.payments.length===0){
+    document.getElementById('payTable').innerHTML = '<p class="muted small center" style="padding:30px">No scheduled payments yet.</p>';
+    return;
+  }
+  const sorted = [...DATA.payments].sort((a,b)=>a.due.localeCompare(b.due));
+  let h = '<table><thead><tr><th>Due Date</th><th>Party</th><th>Direction</th><th>Description</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>';
+  const t = today();
+  sorted.forEach(p=>{
+    const overdue = p.status==='pending' && p.due < t;
+    const stat = p.status==='paid' ? 'tag-paid' : (overdue?'tag-overdue':'tag-pending');
+    const statLabel = p.status==='paid' ? 'Settled' : (overdue?'Overdue':'Pending');
+    h += `<tr>
+      <td>${p.due}${overdue?'<div class="small neg">'+Math.abs(daysBetween(p.due,t))+'d overdue</div>':''}</td>
+      <td><strong>${esc(p.party)}</strong></td>
+      <td><span class="tag tag-${p.direction==='in'?'income':'expense'}">${p.direction==='in'?'Incoming':'Outgoing'}</span></td>
+      <td>${esc(p.note)||'—'}</td>
+      <td class="num">${fmt(p.amount)}</td>
+      <td><span class="tag ${stat}">${statLabel}</span></td>
+      <td>
+        ${p.status==='pending'?`<button class="btn btn-sm" onclick="settlePay('${p.id}')">Settle</button>`:''}
+        <button class="icon-btn" onclick="openPayModal('${p.id}')">edit</button>
+        <button class="icon-btn" onclick="deletePay('${p.id}')">×</button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('payTable').innerHTML = h;
+}
+
+// ---------- DERIVED FIGURES ----------
+function getCash(){
+  let c=0;
+  DATA.transactions.forEach(t=>c += t.type==='income'?t.amount:-t.amount);
+  return c;
+}
+function getReceivables(){
+  return DATA.payments.filter(p=>p.status==='pending'&&p.direction==='in').reduce((s,p)=>s+p.amount,0);
+}
+function getPayables(){
+  return DATA.payments.filter(p=>p.status==='pending'&&p.direction==='out').reduce((s,p)=>s+p.amount,0);
+}
+function getLoansOutstanding(){
+  return DATA.loans.reduce((s,l)=>s+loanStats(l).outstanding,0);
+}
+function getInventory(){
+  return DATA.bsItems.filter(i=>i.cat==='inventory').reduce((s,i)=>s+i.amount,0);
+}
+function getOtherCA(){
+  return DATA.bsItems.filter(i=>i.cat==='other_current_asset').reduce((s,i)=>s+i.amount,0);
+}
+function getFixedAssets(){
+  return DATA.bsItems.filter(i=>i.cat==='fixed_asset').reduce((s,i)=>s+i.amount,0);
+}
+function getOtherAssets(){
+  return DATA.bsItems.filter(i=>i.cat==='other_asset').reduce((s,i)=>s+i.amount,0);
+}
+function getOtherCL(){
+  return DATA.bsItems.filter(i=>i.cat==='other_current_liability').reduce((s,i)=>s+i.amount,0);
+}
+function getOtherLL(){
+  return DATA.bsItems.filter(i=>i.cat==='other_liability').reduce((s,i)=>s+i.amount,0);
+}
+function getCapital(){
+  return DATA.bsItems.filter(i=>i.cat==='capital').reduce((s,i)=>s+i.amount,0);
+}
+function getReserves(){
+  return DATA.bsItems.filter(i=>i.cat==='reserves').reduce((s,i)=>s+i.amount,0);
+}
+
+// ---------- DASHBOARD ----------
+function renderDashboard(){
+  document.getElementById('dashCash').textContent = fmt(getCash());
+  document.getElementById('dashRecv').textContent = fmt(getReceivables());
+
+  const ym = thisMonth();
+  const t = today();
+  // this month due = pending payables this month + EMIs whose next-due falls this month
+  const dueThisMonth = DATA.payments.filter(p=>p.status==='pending'&&p.direction==='out'&&p.due.slice(0,7)===ym).reduce((s,p)=>s+p.amount,0);
+  let emiThisMonth = 0;
+  DATA.loans.forEach(l=>{
+    const s = loanStats(l);
+    if(s.remainP<=0) return;
+    if(nextDueDate(l).slice(0,7) === ym) emiThisMonth += s.payment;
+  });
+  document.getElementById('dashDue').textContent = fmt(dueThisMonth + emiThisMonth);
+
+  // MTD P&L
+  let inc=0, exp=0, sal=0, emi=0;
+  DATA.transactions.forEach(tx=>{
+    if(!inMonth(tx.date,ym)) return;
+    if(tx.type==='income') inc += tx.amount;
+    else {
+      exp += tx.amount;
+      if(tx.category==='Salaries / Wages') sal += tx.amount;
+      if(tx.category==='Bank / Interest') emi += tx.amount;
+    }
+  });
+  const net = inc - exp;
+  document.getElementById('dashPnl').textContent = fmt(net);
+  document.getElementById('dashPnl').className = 'stat-value '+(net>=0?'':'');
+  document.getElementById('dashPnlSub').textContent = (net>=0?'Profit':'Loss') + ' this month';
+  document.getElementById('mtdIncome').textContent = fmt(inc);
+  document.getElementById('mtdExpense').textContent = fmt(exp);
+  document.getElementById('mtdSalary').textContent = fmt(sal);
+  document.getElementById('mtdEmi').textContent = fmt(emi);
+  document.getElementById('mtdNet').innerHTML = `<span class="${net>=0?'pos':'neg'}">${fmt(net)}</span>`;
+
+  // upcoming next 30 days
+  const tDate = new Date(t);
+  const upcoming = [];
+  DATA.payments.filter(p=>p.status==='pending').forEach(p=>{
+    const d = daysBetween(t,p.due);
+    if(d<=30) upcoming.push({date:p.due, label:p.party+' — '+(p.note||''), amt:p.amount, dir:p.direction, d});
+  });
+  // EMIs upcoming this month — use nextDueDate per loan
+  DATA.loans.forEach(l=>{
+    const s = loanStats(l);
+    if(s.remainP<=0) return;
+    const dateStr = nextDueDate(l);
+    const d = daysBetween(t,dateStr);
+    if(d<=30 && d>=-30){ // include slightly overdue too
+      const label = l.frequency==='bullet' ? 'Bullet maturity — '+l.name : 'Payment ('+l.frequency+') — '+l.name;
+      upcoming.push({date:dateStr, label, amt:s.payment, dir:'out', d});
+    }
+  });
+  upcoming.sort((a,b)=>a.date.localeCompare(b.date));
+  let uh = '';
+  if(upcoming.length===0) uh = '<p class="muted small">Nothing due in the next 30 days.</p>';
+  else {
+    uh = '<table>';
+    upcoming.slice(0,8).forEach(u=>{
+      uh += `<tr>
+        <td><strong>${u.date}</strong><div class="small muted">${u.d===0?'Today':u.d+'d'}</div></td>
+        <td>${esc(u.label)}</td>
+        <td class="num ${u.dir==='in'?'pos':'neg'}">${u.dir==='in'?'+':'−'}${fmt(u.amt)}</td>
+      </tr>`;
+    });
+    uh += '</table>';
+  }
+  document.getElementById('upcomingList').innerHTML = uh;
+
+  // recent tx
+  const recent = [...DATA.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  if(recent.length===0){
+    document.getElementById('recentTx').innerHTML = '<p class="muted small">No transactions yet.</p>';
+  } else {
+    let rh = '<table>';
+    recent.forEach(tx=>{
+      rh += `<tr>
+        <td>${tx.date}</td>
+        <td><span class="tag tag-${tx.type==='income'?'income':'expense'}">${tx.type}</span></td>
+        <td>${esc(tx.category)}</td>
+        <td>${esc(tx.note)||'—'}</td>
+        <td class="num ${tx.type==='income'?'pos':'neg'}">${tx.type==='income'?'+':'−'}${fmt(tx.amount)}</td>
+      </tr>`;
+    });
+    rh += '</table>';
+    document.getElementById('recentTx').innerHTML = rh;
+  }
+
+  // alerts
+  const alerts = [];
+  const overdue = DATA.payments.filter(p=>p.status==='pending'&&p.due<t);
+  if(overdue.length>0) alerts.push(`<strong>${overdue.length} overdue payment(s)</strong> totaling ${fmt(overdue.reduce((s,p)=>s+p.amount*(p.direction==='out'?1:1),0))}. Check Expected Payments.`);
+  if(getCash() < emiThisMonth && emiThisMonth>0) alerts.push(`Cash on hand (${fmt(getCash())}) is less than this month's EMI obligations (${fmt(emiThisMonth)}). Plan cashflow carefully.`);
+  if(alerts.length>0){
+    document.getElementById('dashAlerts').style.display='block';
+    document.getElementById('dashAlerts').innerHTML = alerts.map(a=>'⚠ '+a).join('<br>');
+  } else {
+    document.getElementById('dashAlerts').style.display='none';
+  }
+}
+
+// ---------- BALANCE SHEET ----------
+function openBSModal(){ renderBSItems(); openModal('modalBS'); }
+function renderBSItems(){
+  const items = DATA.bsItems;
+  if(items.length===0){ document.getElementById('bsItems').innerHTML='<p class="muted small">No custom items yet.</p>'; return; }
+  let h = '<table>';
+  items.forEach(i=>{
+    h += `<tr><td>${esc(i.name)}</td><td class="small muted">${i.cat.replace(/_/g,' ')}</td><td class="num">${fmt(i.amount)}</td><td><button class="icon-btn" onclick="delBSItem('${i.id}')">×</button></td></tr>`;
+  });
+  h += '</table>';
+  document.getElementById('bsItems').innerHTML = h;
+}
+function addBSItem(){
+  const cat = document.getElementById('bsCat').value;
+  const name = document.getElementById('bsName').value.trim();
+  const amt = parseFloat(document.getElementById('bsAmt').value)||0;
+  if(!name||amt<=0){ alert('Enter name and amount'); return; }
+  DATA.bsItems.push({id:uid(), cat, name, amount:amt});
+  saveData();
+  document.getElementById('bsName').value=''; document.getElementById('bsAmt').value='';
+  renderBSItems(); renderBalance();
+}
+function delBSItem(id){
+  DATA.bsItems = DATA.bsItems.filter(i=>i.id!==id);
+  saveData(); renderBSItems(); renderBalance();
+}
+
+function balanceSheetData(){
+  // ASSETS
+  const cash = getCash();
+  const recv = getReceivables();
+  const inv  = getInventory();
+  const oca  = getOtherCA();
+  const totalCA = cash + recv + inv + oca;
+  const fa = getFixedAssets();
+  const oa = getOtherAssets();
+  const totalNCA = fa + oa;
+  const totalAssets = totalCA + totalNCA;
+
+  // LIABILITIES
+  const pay = getPayables();
+  const ocl = getOtherCL();
+  // current portion of loans (next 12 EMIs principal)
+  let curLoan=0, ltLoan=0;
+  DATA.loans.forEach(l=>{
+    const s = loanStats(l);
+    const freq = l.frequency || 'monthly';
+    if(freq === 'bullet'){
+      // Bullet: if matures within 12 months it's all current, else all long-term
+      const matureDate = addMonths(l.start, l.tenure);
+      const monthsToMature = Math.max(monthsBetween(today(), matureDate), 0);
+      if(monthsToMature <= 12){ curLoan += s.outstanding; }
+      else { ltLoan += s.outstanding; }
+    } else {
+      // For regular loans: amortize next 12 months of principal
+      const ppy = {monthly:12, quarterly:4, 'half-yearly':2, yearly:1}[freq] || 12;
+      const periodsIn12Months = ppy; // payments that fall in next 12 months
+      const r = l.rate/ppy/100;
+      let bal = s.outstanding;
+      let p12 = 0;
+      for(let i=0;i<Math.min(periodsIn12Months, s.remainP);i++){
+        const ip = bal*r; const pp = s.payment-ip; p12 += pp; bal -= pp;
+      }
+      curLoan += Math.min(p12, s.outstanding);
+      ltLoan  += Math.max(s.outstanding - p12, 0);
+    }
+  });
+  const totalCL = pay + ocl + curLoan;
+  const oll = getOtherLL();
+  const totalNCL = oll + ltLoan;
+  const totalLiab = totalCL + totalNCL;
+
+  // EQUITY
+  const cap = getCapital();
+  const res = getReserves();
+  // retained earnings = lifetime P&L
+  let inc=0, exp=0;
+  DATA.transactions.forEach(t=>{ if(t.type==='income') inc+=t.amount; else exp+=t.amount; });
+  const retained = inc - exp;
+  const totalEquity = cap + res + retained;
+
+  return {
+    cash, recv, inv, oca, totalCA,
+    fa, oa, totalNCA,
+    totalAssets,
+    pay, ocl, curLoan, totalCL,
+    oll, ltLoan, totalNCL,
+    totalLiab,
+    cap, res, retained, totalEquity,
+    totalLE: totalLiab + totalEquity
+  };
+}
+
+function renderBalance(){
+  document.getElementById('bsDate').textContent = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const b = balanceSheetData();
+  const customItem = (cat)=>DATA.bsItems.filter(i=>i.cat===cat).map(i=>`<tr><td style="padding-left:24px">${esc(i.name)}</td><td class="num">${fmt(i.amount)}</td></tr>`).join('');
+
+  let h = `<table>
+    <tr class="section-row"><td colspan="2" class="section-title">ASSETS</td></tr>
+    <tr><td colspan="2"><strong style="font-family:'Fraunces',serif">Current Assets</strong></td></tr>
+    <tr><td style="padding-left:24px">Cash & Bank</td><td class="num">${fmt(b.cash)}</td></tr>
+    <tr><td style="padding-left:24px">Accounts Receivable</td><td class="num">${fmt(b.recv)}</td></tr>
+    ${customItem('inventory')}
+    ${customItem('other_current_asset')}
+    <tr class="total-row"><td>Total Current Assets</td><td class="num">${fmt(b.totalCA)}</td></tr>
+    <tr><td colspan="2"><strong style="font-family:'Fraunces',serif">Non-Current Assets</strong></td></tr>
+    ${customItem('fixed_asset')}
+    ${customItem('other_asset')}
+    <tr class="total-row"><td>Total Non-Current Assets</td><td class="num">${fmt(b.totalNCA)}</td></tr>
+    <tr class="grand-total"><td>TOTAL ASSETS</td><td class="num">${fmt(b.totalAssets)}</td></tr>
+
+    <tr><td colspan="2" style="padding-top:18px"></td></tr>
+    <tr class="section-row"><td colspan="2" class="section-title">LIABILITIES</td></tr>
+    <tr><td colspan="2"><strong style="font-family:'Fraunces',serif">Current Liabilities</strong></td></tr>
+    <tr><td style="padding-left:24px">Accounts Payable</td><td class="num">${fmt(b.pay)}</td></tr>
+    <tr><td style="padding-left:24px">Current Portion of Loans</td><td class="num">${fmt(b.curLoan)}</td></tr>
+    ${customItem('other_current_liability')}
+    <tr class="total-row"><td>Total Current Liabilities</td><td class="num">${fmt(b.totalCL)}</td></tr>
+    <tr><td colspan="2"><strong style="font-family:'Fraunces',serif">Long-Term Liabilities</strong></td></tr>
+    <tr><td style="padding-left:24px">Long-Term Loans</td><td class="num">${fmt(b.ltLoan)}</td></tr>
+    ${customItem('other_liability')}
+    <tr class="total-row"><td>Total Long-Term Liabilities</td><td class="num">${fmt(b.totalNCL)}</td></tr>
+    <tr class="total-row"><td>TOTAL LIABILITIES</td><td class="num">${fmt(b.totalLiab)}</td></tr>
+
+    <tr><td colspan="2" style="padding-top:18px"></td></tr>
+    <tr class="section-row"><td colspan="2" class="section-title">EQUITY</td></tr>
+    ${customItem('capital')}
+    ${customItem('reserves')}
+    <tr><td style="padding-left:24px">Retained Earnings (lifetime P&L)</td><td class="num">${fmt(b.retained)}</td></tr>
+    <tr class="total-row"><td>TOTAL EQUITY</td><td class="num">${fmt(b.totalEquity)}</td></tr>
+
+    <tr class="grand-total"><td>TOTAL LIABILITIES & EQUITY</td><td class="num">${fmt(b.totalLE)}</td></tr>
+  </table>`;
+  const diff = b.totalAssets - b.totalLE;
+  if(Math.abs(diff)>0.5){
+    h += `<div class="alert" style="margin-top:14px">⚠ Balance Sheet doesn't tie. Difference: ${fmt(diff)}. This usually means Owner's Capital needs adjustment. Add the difference as Owner's Capital from "Edit Items" so Assets = Liabilities + Equity.</div>`;
+  }
+  document.getElementById('balanceTable').innerHTML = h;
+}
+
+// ---------- P&L ----------
+function pnlData(period){
+  let from='', to=today();
+  const now = new Date();
+  if(period==='month'){ from = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-01'; }
+  else if(period==='quarter'){ const qm = Math.floor(now.getMonth()/3)*3; from = now.getFullYear()+'-'+String(qm+1).padStart(2,'0')+'-01'; }
+  else if(period==='year'){ from = now.getFullYear()+'-01-01'; }
+  else { from = '0000-01-01'; }
+
+  const txs = DATA.transactions.filter(t=>t.date>=from && t.date<=to);
+
+  // Group income
+  const incGroups = {};
+  const expGroups = {};
+  txs.forEach(t=>{
+    const tgt = t.type==='income' ? incGroups : expGroups;
+    tgt[t.category] = (tgt[t.category]||0) + t.amount;
+  });
+
+  const totalIncome = Object.values(incGroups).reduce((s,v)=>s+v,0);
+  const totalExpense = Object.values(expGroups).reduce((s,v)=>s+v,0);
+
+  // direct vs indirect
+  const directCats = ['Raw Material (Resins)','Masterbatch / Additives','Electricity / Power','Salaries / Wages','Machine Maintenance','Mold / Tooling','Packaging','Transport / Logistics'];
+  const direct = directCats.reduce((s,c)=>s+(expGroups[c]||0),0);
+  const indirect = totalExpense - direct;
+  const grossProfit = totalIncome - direct;
+  const netProfit = totalIncome - totalExpense;
+
+  return { period, from, to, txs, incGroups, expGroups, totalIncome, totalExpense, direct, indirect, grossProfit, netProfit };
+}
+
+function renderPnL(){
+  const p = document.getElementById('pnlPeriod').value;
+  const d = pnlData(p);
+  document.getElementById('pnlPeriodLbl').textContent = `${d.from} to ${d.to}`;
+  const directCats = ['Raw Material (Resins)','Masterbatch / Additives','Electricity / Power','Salaries / Wages','Machine Maintenance','Mold / Tooling','Packaging','Transport / Logistics'];
+
+  let h = `<table>
+    <tr class="section-row"><td colspan="2" class="section-title">REVENUE</td></tr>`;
+  Object.keys(d.incGroups).forEach(c=>{
+    h += `<tr><td style="padding-left:18px">${esc(c)}</td><td class="num pos">${fmt(d.incGroups[c])}</td></tr>`;
+  });
+  h += `<tr class="total-row"><td>Total Revenue</td><td class="num">${fmt(d.totalIncome)}</td></tr>
+    <tr><td colspan="2" style="padding-top:14px"></td></tr>
+    <tr class="section-row"><td colspan="2" class="section-title">DIRECT COSTS (Cost of Goods Sold)</td></tr>`;
+  directCats.forEach(c=>{
+    if(d.expGroups[c]) h += `<tr><td style="padding-left:18px">${esc(c)}</td><td class="num neg">${fmt(d.expGroups[c])}</td></tr>`;
+  });
+  h += `<tr class="total-row"><td>Total Direct Costs</td><td class="num neg">${fmt(d.direct)}</td></tr>
+    <tr class="total-row"><td><strong>GROSS PROFIT</strong></td><td class="num"><strong class="${d.grossProfit>=0?'pos':'neg'}">${fmt(d.grossProfit)}</strong></td></tr>
+    <tr><td>Gross Margin %</td><td class="num">${d.totalIncome>0?((d.grossProfit/d.totalIncome)*100).toFixed(1):'0'}%</td></tr>
+
+    <tr><td colspan="2" style="padding-top:14px"></td></tr>
+    <tr class="section-row"><td colspan="2" class="section-title">INDIRECT EXPENSES</td></tr>`;
+  Object.keys(d.expGroups).forEach(c=>{
+    if(!directCats.includes(c)) h += `<tr><td style="padding-left:18px">${esc(c)}</td><td class="num neg">${fmt(d.expGroups[c])}</td></tr>`;
+  });
+  h += `<tr class="total-row"><td>Total Indirect Expenses</td><td class="num neg">${fmt(d.indirect)}</td></tr>
+    <tr class="grand-total"><td>NET PROFIT / (LOSS)</td><td class="num">${fmt(d.netProfit)}</td></tr>
+    <tr><td>Net Margin %</td><td class="num">${d.totalIncome>0?((d.netProfit/d.totalIncome)*100).toFixed(1):'0'}%</td></tr>
+  </table>`;
+  document.getElementById('pnlTable').innerHTML = h;
+}
+
+// ---------- WORKING CAPITAL ----------
+function renderWorking(){
+  const b = balanceSheetData();
+  const wc = b.totalCA - b.totalCL;
+  const cr = b.totalCL>0 ? b.totalCA/b.totalCL : 0;
+  const qr = b.totalCL>0 ? (b.totalCA - b.inv)/b.totalCL : 0;
+  let h = `<table>
+    <tr class="section-row"><td colspan="2" class="section-title">CURRENT ASSETS</td></tr>
+    <tr><td>Cash & Bank</td><td class="num">${fmt(b.cash)}</td></tr>
+    <tr><td>Accounts Receivable</td><td class="num">${fmt(b.recv)}</td></tr>
+    <tr><td>Inventory</td><td class="num">${fmt(b.inv)}</td></tr>
+    <tr><td>Other Current Assets</td><td class="num">${fmt(b.oca)}</td></tr>
+    <tr class="total-row"><td>Total Current Assets</td><td class="num">${fmt(b.totalCA)}</td></tr>
+    <tr><td colspan="2" style="padding-top:14px"></td></tr>
+    <tr class="section-row"><td colspan="2" class="section-title">CURRENT LIABILITIES</td></tr>
+    <tr><td>Accounts Payable</td><td class="num">${fmt(b.pay)}</td></tr>
+    <tr><td>Current Portion of Loans</td><td class="num">${fmt(b.curLoan)}</td></tr>
+    <tr><td>Other Current Liabilities</td><td class="num">${fmt(b.ocl)}</td></tr>
+    <tr class="total-row"><td>Total Current Liabilities</td><td class="num">${fmt(b.totalCL)}</td></tr>
+    <tr class="grand-total"><td>WORKING CAPITAL (CA − CL)</td><td class="num">${fmt(wc)}</td></tr>
+    <tr><td>Current Ratio</td><td class="num"><strong>${cr.toFixed(2)}</strong> ${cr>=2?'<span class="pos">healthy</span>':cr>=1?'<span class="muted">acceptable</span>':'<span class="neg">risk</span>'}</td></tr>
+    <tr><td>Quick Ratio (Acid Test)</td><td class="num"><strong>${qr.toFixed(2)}</strong> ${qr>=1?'<span class="pos">healthy</span>':'<span class="neg">tight</span>'}</td></tr>
+  </table>`;
+  document.getElementById('wcTable').innerHTML = h;
+}
+
+// ---------- RATIOS ----------
+function renderRatios(){
+  const b = balanceSheetData();
+  const pnl = pnlData('year');
+  const revenue = pnl.totalIncome;
+  const np = pnl.netProfit;
+  const gp = pnl.grossProfit;
+  const cogs = pnl.direct;
+
+  const cr = b.totalCL>0 ? b.totalCA/b.totalCL : null;
+  const qr = b.totalCL>0 ? (b.totalCA - b.inv)/b.totalCL : null;
+  const de = b.totalEquity>0 ? b.totalLiab/b.totalEquity : null;
+  const debtRatio = b.totalAssets>0 ? b.totalLiab/b.totalAssets : null;
+  const gpm = revenue>0 ? gp/revenue*100 : null;
+  const npm = revenue>0 ? np/revenue*100 : null;
+  const roa = b.totalAssets>0 ? np/b.totalAssets*100 : null;
+  const roe = b.totalEquity>0 ? np/b.totalEquity*100 : null;
+  const at  = b.totalAssets>0 ? revenue/b.totalAssets : null;
+  const it  = b.inv>0 ? cogs/b.inv : null;
+  const ar  = b.recv>0 ? revenue/b.recv : null;
+  const wcr = b.totalCA - b.totalCL;
+
+  const ratios = [
+    {n:'Current Ratio', v:cr?cr.toFixed(2):'—', d:'Current Assets / Current Liabilities', g:cr&&cr>=1.5?'good':cr&&cr>=1?'ok':'low', why:'Can you pay short-term bills? ≥1.5 healthy, <1 risky.'},
+    {n:'Quick Ratio', v:qr?qr.toFixed(2):'—', d:'(CA − Inventory) / CL', g:qr&&qr>=1?'good':qr&&qr>=0.7?'ok':'low', why:'Liquidity excluding inventory. ≥1 is comfortable.'},
+    {n:'Debt-to-Equity', v:de?de.toFixed(2):'—', d:'Total Liabilities / Equity', g:de&&de<=1?'good':de&&de<=2?'ok':'high', why:'Leverage level. ≤1 is conservative, >2 means heavy debt.'},
+    {n:'Debt Ratio', v:debtRatio?(debtRatio*100).toFixed(1)+'%':'—', d:'Total Liabilities / Total Assets', g:debtRatio&&debtRatio<=0.5?'good':debtRatio&&debtRatio<=0.7?'ok':'high', why:'% of assets financed by debt.'},
+    {n:'Gross Profit Margin', v:gpm!==null?gpm.toFixed(1)+'%':'—', d:'Gross Profit / Revenue', g:gpm&&gpm>=25?'good':gpm&&gpm>=15?'ok':'low', why:'For injection molding, 20-35% is typical. Below 15% means raw material or energy costs are eating margin.'},
+    {n:'Net Profit Margin', v:npm!==null?npm.toFixed(1)+'%':'—', d:'Net Profit / Revenue', g:npm&&npm>=10?'good':npm&&npm>=5?'ok':'low', why:'Bottom-line profitability. 8-15% is healthy for SME manufacturing.'},
+    {n:'Return on Assets (ROA)', v:roa!==null?roa.toFixed(1)+'%':'—', d:'Net Profit / Total Assets', g:roa&&roa>=10?'good':roa&&roa>=5?'ok':'low', why:'How efficiently assets generate profit.'},
+    {n:'Return on Equity (ROE)', v:roe!==null?roe.toFixed(1)+'%':'—', d:'Net Profit / Equity', g:roe&&roe>=15?'good':roe&&roe>=10?'ok':'low', why:'Return on owner\'s capital. Should beat fixed deposit rates.'},
+    {n:'Asset Turnover', v:at?at.toFixed(2):'—', d:'Revenue / Total Assets', g:at&&at>=1?'good':at&&at>=0.5?'ok':'low', why:'How well assets generate sales. >1 is efficient.'},
+    {n:'Inventory Turnover', v:it?it.toFixed(2)+'x':'—', d:'COGS / Inventory', g:it&&it>=6?'good':it&&it>=3?'ok':'low', why:'How fast inventory moves. 6-12x/year is healthy for molding.'},
+    {n:'Receivables Turnover', v:ar?ar.toFixed(2)+'x':'—', d:'Revenue / Receivables', g:ar&&ar>=8?'good':ar&&ar>=4?'ok':'low', why:'How fast customers pay. Higher is better.'},
+    {n:'Working Capital', v:fmt(wcr), d:'CA − CL', g:wcr>=0?'good':'low', why:'Buffer for operations. Negative means short-term liquidity stress.'}
+  ];
+
+  let h='';
+  ratios.forEach(r=>{
+    const color = r.g==='good' ? 'var(--ok)' : r.g==='ok' ? 'var(--gold)' : 'var(--danger)';
+    h += `<div class="card" style="margin-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div>
+          <div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em;font-size:10px;font-weight:600">${r.d}</div>
+          <h3 style="margin-top:4px;font-size:16px">${r.n}</h3>
+        </div>
+        <div style="font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:${color}">${r.v}</div>
+      </div>
+      <p class="small muted" style="margin-top:8px">${r.why}</p>
+    </div>`;
+  });
+  document.getElementById('ratiosGrid').innerHTML = h;
+}
+
+// ---------- COMMON SIZE ----------
+function renderCommonSize(){
+  const b = balanceSheetData();
+  const ta = b.totalAssets;
+  const pct = v => ta>0 ? (v/ta*100).toFixed(1)+'%' : '—';
+  let h = `<table><thead><tr><th>Item</th><th class="num">Amount</th><th class="num">% of Total Assets</th></tr></thead><tbody>
+    <tr><td>Cash & Bank</td><td class="num">${fmt(b.cash)}</td><td class="num">${pct(b.cash)}</td></tr>
+    <tr><td>Receivables</td><td class="num">${fmt(b.recv)}</td><td class="num">${pct(b.recv)}</td></tr>
+    <tr><td>Inventory</td><td class="num">${fmt(b.inv)}</td><td class="num">${pct(b.inv)}</td></tr>
+    <tr><td>Other Current Assets</td><td class="num">${fmt(b.oca)}</td><td class="num">${pct(b.oca)}</td></tr>
+    <tr><td>Fixed Assets</td><td class="num">${fmt(b.fa)}</td><td class="num">${pct(b.fa)}</td></tr>
+    <tr><td>Other Assets</td><td class="num">${fmt(b.oa)}</td><td class="num">${pct(b.oa)}</td></tr>
+    <tr class="total-row"><td>Total Assets</td><td class="num">${fmt(ta)}</td><td class="num">100.0%</td></tr>
+    <tr><td colspan="3" style="padding-top:14px"></td></tr>
+    <tr><td>Accounts Payable</td><td class="num">${fmt(b.pay)}</td><td class="num">${pct(b.pay)}</td></tr>
+    <tr><td>Current Portion of Loans</td><td class="num">${fmt(b.curLoan)}</td><td class="num">${pct(b.curLoan)}</td></tr>
+    <tr><td>Long-term Loans</td><td class="num">${fmt(b.ltLoan)}</td><td class="num">${pct(b.ltLoan)}</td></tr>
+    <tr><td>Other Liabilities</td><td class="num">${fmt(b.ocl+b.oll)}</td><td class="num">${pct(b.ocl+b.oll)}</td></tr>
+    <tr><td>Owner's Capital</td><td class="num">${fmt(b.cap)}</td><td class="num">${pct(b.cap)}</td></tr>
+    <tr><td>Reserves & Retained</td><td class="num">${fmt(b.res+b.retained)}</td><td class="num">${pct(b.res+b.retained)}</td></tr>
+    <tr class="total-row"><td>Total Liab + Equity</td><td class="num">${fmt(b.totalLE)}</td><td class="num">100.0%</td></tr>
+  </tbody></table>`;
+  document.getElementById('csBalance').innerHTML = h;
+
+  // Common Size P&L
+  const d = pnlData('year');
+  const rev = d.totalIncome;
+  const pct2 = v => rev>0 ? (v/rev*100).toFixed(1)+'%' : '—';
+  let h2 = `<table><thead><tr><th>Item</th><th class="num">Amount</th><th class="num">% of Revenue</th></tr></thead><tbody>
+    <tr class="total-row"><td>Revenue</td><td class="num">${fmt(rev)}</td><td class="num">100.0%</td></tr>`;
+  Object.keys(d.expGroups).forEach(c=>{
+    h2 += `<tr><td>${esc(c)}</td><td class="num neg">${fmt(d.expGroups[c])}</td><td class="num">${pct2(d.expGroups[c])}</td></tr>`;
+  });
+  h2 += `<tr class="total-row"><td>Total Expenses</td><td class="num neg">${fmt(d.totalExpense)}</td><td class="num">${pct2(d.totalExpense)}</td></tr>
+    <tr class="grand-total"><td>Net Profit / (Loss)</td><td class="num">${fmt(d.netProfit)}</td><td class="num">${pct2(d.netProfit)}</td></tr>
+  </tbody></table>`;
+  document.getElementById('csPnl').innerHTML = h2;
+}
+
+// ---------- COMPARATIVE ----------
+function renderComparative(){
+  // last 6 months comparison
+  const months = [];
+  const now = new Date();
+  for(let i=5;i>=0;i--){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    const ym = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const label = d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});
+    months.push({ym,label});
+  }
+  const cats = [...new Set(DATA.transactions.map(t=>t.category))];
+
+  // build rows
+  function getVal(ym, type, cat){
+    return DATA.transactions
+      .filter(t=>inMonth(t.date,ym) && t.type===type && (!cat||t.category===cat))
+      .reduce((s,t)=>s+t.amount,0);
+  }
+
+  let h = '<table><thead><tr><th>Category</th>';
+  months.forEach(m=>h+=`<th class="num">${m.label}</th>`);
+  h += '<th class="num">Trend</th></tr></thead><tbody>';
+
+  // Revenue section
+  h += `<tr class="section-row"><td colspan="${months.length+2}" class="section-title">REVENUE</td></tr>`;
+  cats.filter(c=>DATA.transactions.some(t=>t.category===c&&t.type==='income')).forEach(c=>{
+    const vals = months.map(m=>getVal(m.ym,'income',c));
+    const first = vals[0], last = vals[vals.length-1];
+    const trend = first>0 ? ((last-first)/first*100).toFixed(0)+'%' : (last>0?'new':'—');
+    const trendCls = first>0 && last>=first ? 'pos' : (first>0 ? 'neg' : 'muted');
+    h += `<tr><td>${esc(c)}</td>`;
+    vals.forEach(v=>h+=`<td class="num">${v?fmt0(v):'—'}</td>`);
+    h += `<td class="num ${trendCls}">${trend}</td></tr>`;
+  });
+  // total revenue row
+  const totIn = months.map(m=>getVal(m.ym,'income'));
+  const tFirst = totIn[0], tLast = totIn[totIn.length-1];
+  h += '<tr class="total-row"><td>Total Revenue</td>';
+  totIn.forEach(v=>h+=`<td class="num">${v?fmt0(v):'—'}</td>`);
+  const tTrend = tFirst>0 ? ((tLast-tFirst)/tFirst*100).toFixed(0)+'%' : (tLast>0?'new':'—');
+  h += `<td class="num">${tTrend}</td></tr>`;
+
+  // Expense section
+  h += `<tr><td colspan="${months.length+2}" style="padding-top:14px"></td></tr>`;
+  h += `<tr class="section-row"><td colspan="${months.length+2}" class="section-title">EXPENSES</td></tr>`;
+  cats.filter(c=>DATA.transactions.some(t=>t.category===c&&t.type==='expense')).forEach(c=>{
+    const vals = months.map(m=>getVal(m.ym,'expense',c));
+    const first = vals[0], last = vals[vals.length-1];
+    const trend = first>0 ? ((last-first)/first*100).toFixed(0)+'%' : (last>0?'new':'—');
+    const trendCls = first>0 && last<=first ? 'pos' : (first>0 ? 'neg' : 'muted');
+    h += `<tr><td>${esc(c)}</td>`;
+    vals.forEach(v=>h+=`<td class="num">${v?fmt0(v):'—'}</td>`);
+    h += `<td class="num ${trendCls}">${trend}</td></tr>`;
+  });
+  const totEx = months.map(m=>getVal(m.ym,'expense'));
+  const eFirst = totEx[0], eLast = totEx[totEx.length-1];
+  h += '<tr class="total-row"><td>Total Expenses</td>';
+  totEx.forEach(v=>h+=`<td class="num">${v?fmt0(v):'—'}</td>`);
+  const eTrend = eFirst>0 ? ((eLast-eFirst)/eFirst*100).toFixed(0)+'%' : (eLast>0?'new':'—');
+  h += `<td class="num">${eTrend}</td></tr>`;
+
+  // Net
+  h += '<tr class="grand-total"><td>NET PROFIT / (LOSS)</td>';
+  for(let i=0;i<months.length;i++){
+    const net = totIn[i]-totEx[i];
+    h += `<td class="num">${net?fmt0(net):'—'}</td>`;
+  }
+  h += '<td></td></tr>';
+
+  h += '</tbody></table>';
+  if(DATA.transactions.length===0){
+    h = '<p class="muted small center" style="padding:30px">Add transactions to see month-over-month comparison.</p>';
+  }
+  document.getElementById('compTable').innerHTML = h;
+}
+
+// ---------- PRODUCTION ----------
+function prodCost(p){
+  // total resin including scrap
+  const wt = p.wt * (1 + p.sc/100); // grams per part with scrap
+  const matCost = (wt/1000) * p.rp;
+  const cyclesPerHr = 3600/p.ct;
+  const partsPerHr  = cyclesPerHr * p.cav;
+  const machCostPerPart = partsPerHr>0 ? p.mr/partsPerHr : 0;
+  const totalCost = matCost + machCostPerPart + p.oth;
+  const margin = p.sp - totalCost;
+  const marginPct = p.sp>0 ? (margin/p.sp*100) : 0;
+  return { matCost, machCostPerPart, totalCost, margin, marginPct, partsPerHr };
+}
+
+function openProdModal(id){
+  document.getElementById('pdId').value = id||'';
+  if(id){
+    const p = DATA.products.find(x=>x.id===id);
+    document.getElementById('pdName').value = p.name;
+    document.getElementById('pdWt').value = p.wt;
+    document.getElementById('pdRp').value = p.rp;
+    document.getElementById('pdCt').value = p.ct;
+    document.getElementById('pdCav').value = p.cav;
+    document.getElementById('pdMr').value = p.mr;
+    document.getElementById('pdSc').value = p.sc;
+    document.getElementById('pdOth').value = p.oth;
+    document.getElementById('pdSp').value = p.sp;
+  } else {
+    ['pdName','pdWt','pdRp','pdCt','pdMr','pdSp'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('pdCav').value=1;
+    document.getElementById('pdSc').value=3;
+    document.getElementById('pdOth').value=0;
+  }
+  openModal('modalProd');
+}
+function saveProd(){
+  const id = document.getElementById('pdId').value;
+  const p = {
+    id: id||uid(),
+    name: document.getElementById('pdName').value.trim(),
+    wt: parseFloat(document.getElementById('pdWt').value)||0,
+    rp: parseFloat(document.getElementById('pdRp').value)||0,
+    ct: parseFloat(document.getElementById('pdCt').value)||0,
+    cav: parseInt(document.getElementById('pdCav').value)||1,
+    mr: parseFloat(document.getElementById('pdMr').value)||0,
+    sc: parseFloat(document.getElementById('pdSc').value)||0,
+    oth: parseFloat(document.getElementById('pdOth').value)||0,
+    sp: parseFloat(document.getElementById('pdSp').value)||0
+  };
+  if(!p.name||p.wt<=0){ alert('Fill name and weight'); return; }
+  if(id){ const i=DATA.products.findIndex(x=>x.id===id); if(i>=0) DATA.products[i]=p; }
+  else DATA.products.push(p);
+  saveData(); closeModal('modalProd'); renderProduction();
+}
+function deleteProd(id){
+  if(!confirm('Delete?')) return;
+  DATA.products = DATA.products.filter(p=>p.id!==id);
+  saveData(); renderProduction();
+}
+
+function renderProduction(){
+  if(DATA.products.length===0){
+    document.getElementById('prodTable').innerHTML='<p class="muted small center" style="padding:30px">No products yet. Add your first product to track its cost and margin.</p>';
+    return;
+  }
+  let h = '<table><thead><tr><th>Product</th><th class="num">Wt (g)</th><th class="num">Material/pc</th><th class="num">Machine/pc</th><th class="num">Other</th><th class="num">Total Cost</th><th class="num">Sell Price</th><th class="num">Margin</th><th></th></tr></thead><tbody>';
+  DATA.products.forEach(p=>{
+    const c = prodCost(p);
+    const marginCls = c.margin>0?'pos':'neg';
+    h += `<tr>
+      <td><strong>${esc(p.name)}</strong><div class="small muted">${c.partsPerHr.toFixed(0)} pcs/hr</div></td>
+      <td class="num">${p.wt}</td>
+      <td class="num">${fmt(c.matCost)}</td>
+      <td class="num">${fmt(c.machCostPerPart)}</td>
+      <td class="num">${fmt(p.oth)}</td>
+      <td class="num"><strong>${fmt(c.totalCost)}</strong></td>
+      <td class="num">${fmt(p.sp)}</td>
+      <td class="num ${marginCls}"><strong>${fmt(c.margin)}</strong><div class="small">${c.marginPct.toFixed(1)}%</div></td>
+      <td>
+        <button class="icon-btn" onclick="openProdModal('${p.id}')">edit</button>
+        <button class="icon-btn" onclick="deleteProd('${p.id}')">×</button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('prodTable').innerHTML = h;
+}
+
+function quickCost(){
+  const p = {
+    wt: parseFloat(document.getElementById('qcWt').value)||0,
+    rp: parseFloat(document.getElementById('qcRp').value)||0,
+    ct: parseFloat(document.getElementById('qcCt').value)||0,
+    cav: parseInt(document.getElementById('qcCav').value)||1,
+    mr: parseFloat(document.getElementById('qcMr').value)||0,
+    sc: parseFloat(document.getElementById('qcSc').value)||0,
+    oth: 0, sp: 0
+  };
+  if(p.wt<=0||p.rp<=0||p.ct<=0||p.mr<=0){
+    document.getElementById('qcResult').innerHTML = '<p class="muted small">Fill all required fields.</p>'; return;
+  }
+  const c = prodCost(p);
+  document.getElementById('qcResult').innerHTML = `
+    <div class="grid grid-4">
+      <div class="stat"><div class="stat-label">Material Cost/pc</div><div class="stat-value">${fmt(c.matCost)}</div></div>
+      <div class="stat gold"><div class="stat-label">Machine Cost/pc</div><div class="stat-value">${fmt(c.machCostPerPart)}</div></div>
+      <div class="stat warn"><div class="stat-label">Total Cost/pc</div><div class="stat-value">${fmt(c.totalCost)}</div></div>
+      <div class="stat danger"><div class="stat-label">Output/hr</div><div class="stat-value">${c.partsPerHr.toFixed(0)}</div></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Suggested selling price: ${fmt(c.totalCost*1.25)} (25% margin) to ${fmt(c.totalCost*1.4)} (40% margin)</p>`;
+}
+
+// ---------- GROWTH ----------
+const TIPS = [
+  {t:'Lock in raw material costs', b:'Resin prices swing 10-15% per quarter with crude oil. Quote customers monthly, not annually. Build a 3% price-swing clause into contracts so margin doesn\'t evaporate.'},
+  {t:'Cycle time is profit', b:'A 2-second cut in a 30-sec cycle is 6.6% more output from the same machine. Audit each mold: check cooling channels, ejection delay, gate balance. The fastest ROI improvement in molding.'},
+  {t:'Track power per kg', b:'Power is your #2 cost. Calculate kWh per kg processed. Old hydraulic machines: 1.0-1.3 kWh/kg. Servo-hydraulic: 0.5-0.7. All-electric: 0.3-0.45. The math on upgrade ROI often surprises owners.'},
+  {t:'Negotiate 45-day credit, give 30', b:'In injection molding, you typically pay resin suppliers in 30 days and bill customers at 45-60. Flip this with bulk orders + payment terms negotiation. Even a 15-day working capital cushion finances the next batch.'},
+  {t:'Productivity per shift, not per machine', b:'Measure operators on parts produced × first-pass yield, not hours present. A skilled operator runs 2-3 machines simultaneously on stable jobs. Pay piece-rate bonuses above baseline.'},
+  {t:'Mold maintenance schedule', b:'Document every shot count. Plan preventive maintenance at 80% of expected shot life. An unplanned mold failure costs 5-10x the maintenance. Keep spare ejector pins, springs, hot-runner tips on hand.'},
+  {t:'Build a niche, not a service', b:'"Custom molding" competes on price. "Medical-grade caps" or "Automotive electrical housings" command 2-3x margin. Pick one industry, get one certification (ISO 13485, IATF 16949), and own that niche.'},
+  {t:'Scrap is profit destroyed twice', b:'Every kg of scrap costs you raw material PLUS machine time. Track scrap rate weekly. Target <2% for stable jobs. Regrind ratio: 15-25% blend is usually safe for non-cosmetic parts; document per product.'},
+  {t:'Inventory turns', b:'Aim for resin inventory to turn 8-12x per year (i.e., 30-45 days of stock). More than 60 days is dead capital. Less than 20 days is supply-chain risk.'},
+  {t:'Sell capacity, not orders', b:'Move from per-piece job-shop pricing to capacity contracts: "We dedicate Machine 3 to you, 200 hours/month, ₹X per hour." Predictable revenue, predictable scheduling, customers love the priority slot.'},
+  {t:'Energy audit', b:'Compressed air leaks, idle hydraulics, oversized motors — most molding shops waste 15-25% of their power bill. A ₹10,000 audit usually pays back in 3 months.'},
+  {t:'Customer concentration risk', b:'If one customer is >30% of revenue, you don\'t own a business — they own you. Actively diversify. The day they switch suppliers or renegotiate, your margin disappears.'}
+];
+
+function renderGrowth(){
+  const b = balanceSheetData();
+  const d = pnlData('year');
+  let insights = [];
+  if(d.totalIncome>0){
+    const gp = d.grossProfit/d.totalIncome*100;
+    if(gp<20) insights.push(`<div class="alert">Your gross margin is <strong>${gp.toFixed(1)}%</strong> — below the 20-35% healthy range for molding. Check resin pricing on long-running products and audit cycle times.</div>`);
+    else if(gp>35) insights.push(`<div class="alert" style="background:#e3f1e9;border-left-color:var(--ok)">Strong gross margin of <strong>${gp.toFixed(1)}%</strong>. You have room to reinvest in capacity or undercut competition strategically.</div>`);
+  }
+  const cr = b.totalCL>0?b.totalCA/b.totalCL:0;
+  if(cr<1 && b.totalCL>0) insights.push(`<div class="alert">Current ratio is <strong>${cr.toFixed(2)}</strong> — short-term liabilities exceed short-term assets. Delay non-critical capex, chase receivables, or negotiate supplier credit.</div>`);
+  if(b.recv > b.cash*2 && b.cash>0) insights.push(`<div class="alert">Receivables (${fmt(b.recv)}) are over 2× your cash (${fmt(b.cash)}). Customer collection should be a daily priority right now.</div>`);
+  if(DATA.loans.length>0){
+    const annualLoanBurden = DATA.loans.reduce((s,l)=>{
+      const st = loanStats(l);
+      return s + (l.frequency==='bullet' ? st.payment/(l.tenure/12) : st.payment*st.totalPeriods/(l.tenure/12));
+    },0);
+    if(d.totalIncome>0 && annualLoanBurden > d.totalIncome*0.25){
+      insights.push(`<div class="alert">Loan obligations consume <strong>${(annualLoanBurden/d.totalIncome*100).toFixed(0)}%</strong> of annual revenue. This is high — avoid new loans until existing ones reduce.</div>`);
+    }
+  }
+  // top expense
+  if(d.totalExpense>0){
+    const topCat = Object.entries(d.expGroups).sort((a,b)=>b[1]-a[1])[0];
+    if(topCat){
+      insights.push(`<div class="alert" style="background:#fbf0d8;border-left-color:var(--gold)">Your biggest cost is <strong>${topCat[0]}</strong> at ${fmt(topCat[1])} (${(topCat[1]/d.totalExpense*100).toFixed(0)}% of total expenses). 1% cost reduction here = ${fmt(topCat[1]*0.01)} straight to profit.</div>`);
+    }
+  }
+  if(DATA.products.length>0){
+    const losing = DATA.products.filter(p=>prodCost(p).margin<0);
+    if(losing.length>0) insights.push(`<div class="alert">${losing.length} product(s) are selling below cost: <strong>${losing.map(p=>p.name).join(', ')}</strong>. Reprice or stop quoting.</div>`);
+  }
+  if(insights.length===0) insights.push('<p class="muted small">Add transactions, balance sheet items, and products to unlock personalised insights.</p>');
+  document.getElementById('growthInsights').innerHTML = insights.join('');
+
+  document.getElementById('growthTips').innerHTML = TIPS.map(t=>`<div class="tip"><div class="tip-title">${t.t}</div><div>${t.b}</div></div>`).join('');
+}
+
+// ---------- ASSISTANT ----------
+function askAssistant(){
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if(!q) return;
+  appendChat(q,'user');
+  input.value='';
+  const a = answerQuestion(q);
+  setTimeout(()=>appendChat(a,'bot'),200);
+}
+function appendChat(text,who){
+  const box = document.getElementById('chatBox');
+  const m = document.createElement('div');
+  m.className = 'chat-msg ' + (who==='user'?'chat-user':'chat-bot');
+  m.innerHTML = (who==='bot' ? '<strong>Ledger:</strong> ' : '') + text;
+  box.appendChild(m);
+  box.scrollTop = box.scrollHeight;
+}
+
+function answerQuestion(q){
+  const Q = q.toLowerCase();
+  const b = balanceSheetData();
+  const month = pnlData('month');
+  const year = pnlData('year');
+  const cash = getCash();
+
+  // amount mentioned
+  const amtMatch = q.match(/(\d[\d,]*\.?\d*)\s*(lakh|lac|cr|crore|k|thousand)?/i);
+  let askedAmt = 0;
+  if(amtMatch){
+    let n = parseFloat(amtMatch[1].replace(/,/g,''));
+    const unit = (amtMatch[2]||'').toLowerCase();
+    if(unit==='lakh'||unit==='lac') n*=100000;
+    if(unit==='cr'||unit==='crore') n*=10000000;
+    if(unit==='k'||unit==='thousand') n*=1000;
+    askedAmt = n;
+  }
+
+  if(/(summary|overview|how.*doing|health)/.test(Q)){
+    return `Here's the state of your business:<br>
+      • Cash: ${fmt(cash)}<br>
+      • Receivables: ${fmt(b.recv)}<br>
+      • Total Assets: ${fmt(b.totalAssets)}<br>
+      • Total Liabilities: ${fmt(b.totalLiab)}<br>
+      • This month: ${fmt(month.totalIncome)} income vs ${fmt(month.totalExpense)} expense = ${fmt(month.netProfit)} ${month.netProfit>=0?'profit':'loss'}<br>
+      • Year-to-date net: ${fmt(year.netProfit)}<br>
+      • Current ratio: ${b.totalCL>0?(b.totalCA/b.totalCL).toFixed(2):'—'} (${b.totalCL>0 && b.totalCA/b.totalCL>=1.5?'healthy':b.totalCL>0 && b.totalCA/b.totalCL>=1?'acceptable':'tight'})`;
+  }
+
+  if(/cash|bank|liquid/.test(Q)){
+    let emiThisMonth = 0;
+    DATA.loans.forEach(l=>{ const s=loanStats(l); if(s.remainP>0 && nextDueDate(l).slice(0,7)===thisMonth()) emiThisMonth += s.payment; });
+    return `You have <strong>${fmt(cash)}</strong> in cash. Of this, ${fmt(emiThisMonth)} is committed to loan payments due this month, leaving ${fmt(cash-emiThisMonth)} for operations.`;
+  }
+
+  if(/afford|can i.*buy|should i.*buy/.test(Q) && askedAmt>0){
+    let emiThisMonth = 0;
+    DATA.loans.forEach(l=>{ const s=loanStats(l); if(s.remainP>0 && nextDueDate(l).slice(0,7)===thisMonth()) emiThisMonth += s.payment; });
+    const free = cash - emiThisMonth - b.pay;
+    const monthlyNet = month.netProfit;
+    let verdict;
+    if(askedAmt <= free) verdict = `Yes — you can afford ${fmt(askedAmt)} from available cash without strain.`;
+    else if(askedAmt <= free + monthlyNet*3) verdict = `Tight. ${fmt(askedAmt)} would consume your free cash; consider financing or delaying 2-3 months.`;
+    else verdict = `Not from cash. ${fmt(askedAmt)} exceeds your free cash plus 3 months of profit. Look at a loan, lease, or supplier credit.`;
+    if(askedAmt > 100000){
+      const emi5 = calcEMIValue(askedAmt,11,60);
+      verdict += `<br><br>If financed at 11%/5 years: EMI ≈ ${fmt(emi5)}/month, total interest ${fmt(emi5*60-askedAmt)}.`;
+    }
+    return verdict;
+  }
+
+  if(/biggest|top.*expense|where.*spend/.test(Q)){
+    if(year.totalExpense===0) return 'No expenses recorded yet.';
+    const sorted = Object.entries(year.expGroups).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    return `Your biggest expense categories this year:<br>` + sorted.map((e,i)=>`${i+1}. ${e[0]}: <strong>${fmt(e[1])}</strong> (${(e[1]/year.totalExpense*100).toFixed(1)}% of total)`).join('<br>');
+  }
+
+  if(/raw material|resin/.test(Q)){
+    const v = (month.expGroups['Raw Material (Resins)']||0) + (month.expGroups['Masterbatch / Additives']||0);
+    return `Raw material spend this month: <strong>${fmt(v)}</strong>. Year-to-date: ${fmt((year.expGroups['Raw Material (Resins)']||0)+(year.expGroups['Masterbatch / Additives']||0))}.`;
+  }
+
+  if(/salary|wages|payroll/.test(Q)){
+    const monthly = DATA.employees.reduce((s,e)=>s+e.salary,0);
+    const paid = month.expGroups['Salaries / Wages']||0;
+    return `${DATA.employees.length} employees on roll, monthly wage bill <strong>${fmt(monthly)}</strong>. Paid this month so far: ${fmt(paid)}.`;
+  }
+
+  if(/emi|loan/.test(Q)){
+    if(DATA.loans.length===0) return 'No active loans on record.';
+    const totalOut = getLoansOutstanding();
+    let lines = [];
+    DATA.loans.forEach(l=>{
+      const s = loanStats(l);
+      if(s.remainP<=0) return;
+      lines.push(`• <strong>${esc(l.name)}</strong>: ${fmt(s.payment)} ${s.label} · outstanding ${fmt(s.outstanding)} · next ${nextDueDate(l)}`);
+    });
+    return `${DATA.loans.length} loan(s). Total outstanding <strong>${fmt(totalOut)}</strong>.<br>${lines.join('<br>')}`;
+  }
+
+  if(/profit|loss|p&l|pnl|margin/.test(Q)){
+    return `<strong>This month:</strong> Revenue ${fmt(month.totalIncome)}, Expenses ${fmt(month.totalExpense)}, Net ${fmt(month.netProfit)}. Gross margin: ${month.totalIncome>0?(month.grossProfit/month.totalIncome*100).toFixed(1):0}%, Net margin: ${month.totalIncome>0?(month.netProfit/month.totalIncome*100).toFixed(1):0}%.`;
+  }
+
+  if(/recei|pending|customer.*pay|outstand/.test(Q)){
+    const pending = DATA.payments.filter(p=>p.status==='pending'&&p.direction==='in');
+    if(pending.length===0) return 'No pending receivables.';
+    return `${pending.length} pending invoice(s), total <strong>${fmt(b.recv)}</strong>. Largest: ${pending.sort((a,b)=>b.amount-a.amount).slice(0,3).map(p=>esc(p.party)+' '+fmt(p.amount)).join(', ')}.`;
+  }
+
+  if(/payable|supplier|vendor/.test(Q)){
+    return `Total payables outstanding: <strong>${fmt(b.pay)}</strong>.`;
+  }
+
+  if(/pric|sell|quote/.test(Q)){
+    return 'For pricing injection molded parts, use: <strong>Cost per piece × 1.25-1.4</strong> as a starting selling price. Components of cost per piece:<br>• Material: (part weight × scrap factor) × resin rate<br>• Machine: hourly rate ÷ parts/hour<br>• Direct labour, packaging, overhead<br><br>Use the Production page to calculate this for each product. For new customers, add a 5-10% buffer for unknowns.';
+  }
+
+  if(/working capital/.test(Q)){
+    return `Working Capital = ${fmt(b.totalCA - b.totalCL)}. Current Ratio = ${b.totalCL>0?(b.totalCA/b.totalCL).toFixed(2):'—'}. ${b.totalCA-b.totalCL>=0?'You can cover short-term obligations.':'Warning: short-term liabilities exceed short-term assets.'}`;
+  }
+
+  if(/ratio/.test(Q)){
+    return `Key ratios:<br>• Current: ${b.totalCL>0?(b.totalCA/b.totalCL).toFixed(2):'—'}<br>• Debt-to-Equity: ${b.totalEquity>0?(b.totalLiab/b.totalEquity).toFixed(2):'—'}<br>• Net Margin: ${year.totalIncome>0?(year.netProfit/year.totalIncome*100).toFixed(1)+'%':'—'}<br>See the Financial Ratios page for the full breakdown with interpretation.`;
+  }
+
+  if(/cycle|cash.*cycle|conversion/.test(Q)){
+    return 'Cash conversion cycle = Days Inventory Outstanding + Days Sales Outstanding − Days Payables Outstanding. In injection molding, healthy is 30-60 days. If it stretches above 90 days, you\'re effectively financing your customers.';
+  }
+
+  if(/grow|improve|next.*step/.test(Q)){
+    return 'Top 3 levers for an injection molding business: <br>1. <strong>Cycle time reduction</strong> — 5% faster = 5% more revenue from same assets.<br>2. <strong>Niche specialization</strong> — medical, electrical, automotive command 2-3× margin vs. general goods.<br>3. <strong>Energy efficiency</strong> — power is your #2 cost; servo machines pay back in 18-30 months.<br><br>See the Growth Playbook page for the full list.';
+  }
+
+  if(/hello|hi|hey/.test(Q.slice(0,10))){
+    return `Hello ${DATA.name}! How can I help with your books today?`;
+  }
+
+  return `I can help with: cash position, this month\'s P&L, biggest expenses, receivables, EMI status, working capital, ratios, pricing, and "can I afford X" questions. Try "summary" for an overview.`;
+}
+
+// ---------- SETTINGS ----------
+function saveSettings(){
+  const n = document.getElementById('setName').value.trim();
+  const bz = document.getElementById('setBiz').value.trim();
+  const c = document.getElementById('setCurrency').value;
+  if(!n||!bz) return alert('Name and business required');
+  DATA.name = n; DATA.biz = bz; DATA.currency = c; CUR = c;
+  const users = getUsers();
+  if(users[CURRENT]){ users[CURRENT].name=n; users[CURRENT].biz=bz; users[CURRENT].currency=c; setUsers(users); }
+  saveData();
+  document.getElementById('sideName').textContent = n;
+  document.getElementById('sideBiz').textContent = bz;
+  document.getElementById('bsBiz').textContent = bz;
+  alert('Saved.');
+  renderDashboard();
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(DATA,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ledger-house-backup-'+today()+'.json';
+  a.click();
+}
+function importData(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if(!confirm('Replace all current data with backup? Cannot be undone.')) return;
+      DATA = d; saveData();
+      alert('Imported successfully.');
+      goto('dashboard');
+    } catch(err){ alert('Invalid file.'); }
+  };
+  r.readAsText(f);
+}
+function wipeData(){
+  if(!confirm('Last warning. Delete EVERYTHING for this account?')) return;
+  DATA = { name:DATA.name, biz:DATA.biz, currency:DATA.currency, transactions:[], employees:[], loans:[], payments:[], bsItems:[], products:[] };
+  saveData();
+  alert('Wiped.');
+  goto('dashboard');
+}
+
+// ---------- GOOGLE LOGIN ----------
+const GG_KEY = 'lh_google_cid';
+let pendingGoogleUser = null;
+
+function getGClientId(){ return localStorage.getItem(GG_KEY)||''; }
+
+function initGoogleButton(){
+  const cid = getGClientId();
+  const container = document.getElementById('googleBtnContainer');
+  const hint = document.getElementById('gSetupHint');
+  if(!container) return;
+
+  if(!cid){
+    if(hint) hint.style.display = 'block';
+    return;
+  }
+
+  if(typeof google === 'undefined'){
+    // GIS not loaded yet - retry shortly
+    setTimeout(initGoogleButton, 400);
+    return;
+  }
+
+  try {
+    google.accounts.id.initialize({
+      client_id: cid,
+      callback: handleGoogleCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true
+    });
+    google.accounts.id.renderButton(container, {
+      theme: 'outline',
+      size: 'large',
+      width: 340,
+      text: 'signin_with',
+      shape: 'rectangular',
+      logo_alignment: 'left'
+    });
+    if(hint) hint.style.display = 'none';
+    document.getElementById('gSetupBox') && (document.getElementById('gSetupBox').style.display='none');
+  } catch(e){
+    console.warn('Google init failed:', e);
+    if(hint) hint.style.display = 'block';
+  }
+}
+
+function handleGoogleCredential(response){
+  try {
+    // Decode the JWT payload (no signature verification needed — came directly from Google)
+    const raw = response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    const pad = raw + '='.repeat((4 - raw.length % 4) % 4);
+    const payload = JSON.parse(atob(pad));
+    const { sub, name, email, picture } = payload;
+    const gKey = 'g_' + sub;
+    const users = getUsers();
+
+    if(!users[gKey]){
+      // First-time Google login — show onboarding
+      pendingGoogleUser = { gKey, name, email, picture, sub };
+      document.getElementById('obName').value = name || '';
+      document.getElementById('obBiz').value = '';
+      document.getElementById('obEmail').textContent = email;
+      // Show avatar in onboard modal
+      const wrap = document.getElementById('obAvatarWrap');
+      wrap.innerHTML = picture
+        ? `<img src="${esc(picture)}" class="avatar" style="width:48px;height:48px">`
+        : `<div class="avatar-placeholder" style="width:48px;height:48px;font-size:20px">${(name||'?')[0]}</div>`;
+      openModal('modalOnboard');
+      return;
+    }
+
+    localStorage.setItem(LS.session, gKey);
+    loadApp(gKey);
+  } catch(e){
+    console.error('Google credential error:', e);
+    const m = document.getElementById('loginMsg');
+    if(m) m.innerHTML = '<div class="msg msg-err">Google sign-in failed. Please try again or use username/password.</div>';
+  }
+}
+
+function completeGoogleOnboard(){
+  if(!pendingGoogleUser){ closeModal('modalOnboard'); return; }
+  const { gKey, name, email, picture } = pendingGoogleUser;
+  const finalName = document.getElementById('obName').value.trim() || name;
+  const biz  = document.getElementById('obBiz').value.trim() || (finalName + "'s Business");
+  const currency = document.getElementById('obCurrency').value;
+
+  if(!biz){ alert('Please enter your business name.'); return; }
+
+  const users = getUsers();
+  users[gKey] = { name:finalName, email, picture, biz, currency, pass:null, isGoogle:true, created:Date.now() };
+  setUsers(users);
+
+  const fresh = { name:finalName, biz, currency, email, picture,
+    transactions:[], employees:[], loans:[], payments:[], bsItems:[], products:[] };
+  localStorage.setItem(LS.data(gKey), JSON.stringify(fresh));
+
+  pendingGoogleUser = null;
+  closeModal('modalOnboard');
+  localStorage.setItem(LS.session, gKey);
+  loadApp(gKey);
+}
+
+function showGSetup(){
+  const box = document.getElementById('gSetupBox');
+  if(box) box.style.display = box.style.display==='none' ? 'block' : 'none';
+}
+
+function saveGoogleClientId(){
+  const val = document.getElementById('gClientIdInput').value.trim();
+  if(!val || !val.includes('.apps.googleusercontent.com')){
+    alert('That does not look like a valid Google Client ID.\nIt should end with .apps.googleusercontent.com'); return;
+  }
+  localStorage.setItem(GG_KEY, val);
+  document.getElementById('gClientSaved').style.display = 'block';
+  setTimeout(()=>location.reload(), 1200);
+}
+
+function saveGoogleClientIdFromSettings(){
+  const val = document.getElementById('settingsClientId').value.trim();
+  if(!val || !val.includes('.apps.googleusercontent.com')){
+    alert('That does not look like a valid Google Client ID.\nIt should end with .apps.googleusercontent.com'); return;
+  }
+  localStorage.setItem(GG_KEY, val);
+  updateGStatusBadge();
+  alert('Saved! The Google Sign-In button will appear on the login page from now on.');
+  initGoogleButton();
+}
+
+function removeGoogleClientId(){
+  if(!confirm('Remove Google login? Users will need username/password to sign in.')) return;
+  localStorage.removeItem(GG_KEY);
+  document.getElementById('settingsClientId').value = '';
+  updateGStatusBadge();
+  alert('Google login removed.');
+}
+
+function updateGStatusBadge(){
+  const badge = document.getElementById('gStatusBadge');
+  if(!badge) return;
+  const cid = getGClientId();
+  badge.innerHTML = cid
+    ? `<span class="g-badge">✓ Active</span>`
+    : `<span style="font-size:11px;color:var(--muted)">Not configured</span>`;
+}
+
+// ---------- EXISTING INIT ----------
+window.addEventListener('DOMContentLoaded', ()=>{
+  const session = localStorage.getItem(LS.session);
+  if(session && getUsers()[session]){
+    loadApp(session);
+  } else {
+    showLogin();
+    // Try to init Google button after a tick so DOM is ready
+    setTimeout(initGoogleButton, 100);
+  }
+});
+</script>
+</body>
+</html>
